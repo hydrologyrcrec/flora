@@ -1,15 +1,20 @@
 // app/page.tsx
-'use client'
+"use client";
 
-import dynamic from 'next/dynamic'
-import Header from '../../components/Header'
-import { StationProvider } from '@/app/contexts/StationContext';
+import dynamic from "next/dynamic";
+import Header from "../../components/Header";
+import { StationProvider } from "@/app/contexts/StationContext";
 
-const Map = dynamic(() => import('../../components/SwGwMapLayout'), { ssr: false })
-
-const AppSidebar = dynamic(() => import('../../components/AppSidebar').then(mod => mod.AppSidebar), {
+const Map = dynamic(() => import("../../components/SwGwMapLayout"), {
   ssr: false,
-})
+});
+
+const AppSidebar = dynamic(
+  () => import("../../components/AppSidebar").then((mod) => mod.AppSidebar),
+  {
+    ssr: false,
+  },
+);
 
 export default function Home() {
   return (
@@ -20,5 +25,5 @@ export default function Home() {
         <AppSidebar />
       </div>
     </StationProvider>
-  )
+  );
 }

@@ -1,9 +1,9 @@
 // app/layout.tsx
-import './globals.css'
-import { ReactNode } from 'react'
+import "./globals.css";
+import { ReactNode } from "react";
 
 export const metadata = {
-  title: "Range AI",
+  title: "Flora",
   icons: {
     icon: "/icon.ico", // This is required
   },
@@ -14,5 +14,5 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>{children}</body>
     </html>
-  )
+  );
 }
