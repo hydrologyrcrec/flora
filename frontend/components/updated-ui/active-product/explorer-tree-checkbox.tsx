@@ -31,7 +31,7 @@ export default function ExplorerTreeCheckbox({
         type="checkbox"
         checked={checked}
         onChange={handleChange}
-        className="h-5 w-5 shrink-0 cursor-pointer accent-blue-500"
+        className="h-4.5 w-4.5 shrink-0 cursor-pointer accent-blue-500"
       />
 
       <span className="min-w-0 break-words text-sm text-[#B8C1BE] transition-colors group-hover:text-blue-500">

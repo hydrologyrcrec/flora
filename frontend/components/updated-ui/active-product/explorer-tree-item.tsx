@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import type { DisplaySource } from "@/types/main";
 import ExplorerTreeCheckbox from "./explorer-tree-checkbox";
+import ExplorerTreeLink from "./explorer-tree-link";
 
 export type ExplorerTreeItemProps = {
   source: DisplaySource;
@@ -26,13 +27,21 @@ export default function ExplorerTreeItem({
 
   if (!hasChildren) {
     return (
-      <li role="treeitem" aria-level={level + 1} aria-selected={isSelected}>
-        <ExplorerTreeCheckbox
-          source={source}
-          checked={isSelected}
-          level={level}
-          onCheckedChange={onSourceSelection}
-        />
+      <li
+        role="treeitem"
+        aria-level={level + 1}
+        aria-selected={source.dsType === "excel" ? false : isSelected}
+      >
+        {source.dsType === "excel" ? (
+          <ExplorerTreeLink source={source} level={level} />
+        ) : (
+          <ExplorerTreeCheckbox
+            source={source}
+            checked={isSelected}
+            level={level}
+            onCheckedChange={onSourceSelection}
+          />
+        )}
       </li>
     );
   }
@@ -50,7 +59,7 @@ export default function ExplorerTreeItem({
       aria-expanded={isExpanded}
     >
       <div
-        className={`relative flex min-h-6 items-center gap-3 ${
+        className={`relative flex min-h-6 items-center justify-center gap-3 ${
           level > 0 ? "pl-7" : ""
         }`}
       >
@@ -62,7 +71,7 @@ export default function ExplorerTreeItem({
         )}
         <button
           type="button"
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xl font-semibold leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="flex shrink-0 items-center justify-center rounded text-xl font-semibold leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-label={
             isExpanded
               ? `Collapse ${source.dsLabel}`
@@ -89,7 +98,7 @@ export default function ExplorerTreeItem({
       {isExpanded && (
         <div
           id={childrenId}
-          className={`relative ${level > 0 ? "ml-8" : "ml-3"}`}
+          className={`relative ${level > 0 ? "ml-8" : "ml-2"}`}
         >
           <span
             className="pointer-events-none absolute bottom-3.5 left-0 top-0 w-px bg-[#596362]"

@@ -28,9 +28,9 @@ export default function Explorer({ mapList }: MapExplorerProps) {
   }
 
   return (
-    <section className="flex min-h-0 w-full flex-1 flex-col px-4">
-      <h5 className="shrink-0 text-sm font-bold uppercase text-[#7B8783]">
-        Explore
+    <section className="flex min-h-0 w-full flex-1 flex-col px-4 gap-2">
+      <h5 className="shrink-0 text-sm font-bold text-[#7B8783]">
+        {mapList.length > 0 ? "Explore" : "No Data/Maps Available"}
       </h5>
 
       <div className="min-h-0 w-full flex-1 overflow-y-auto overflow-x-hidden pr-1">
