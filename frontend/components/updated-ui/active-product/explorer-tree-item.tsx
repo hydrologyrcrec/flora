@@ -2,52 +2,79 @@
 
 import { useId, useState } from "react";
 import type { DisplaySource } from "@/types/main";
+import { useMapSourceStore } from "@/stores/map-source-store";
 import ExplorerTreeCheckbox from "./explorer-tree-checkbox";
 import ExplorerTreeLink from "./explorer-tree-link";
 
 export type ExplorerTreeItemProps = {
   source: DisplaySource;
   level: number;
-  selectedSourceIds: Set<string>;
-  onSourceSelection: (source: DisplaySource, checked: boolean) => void;
 };
 
 export default function ExplorerTreeItem({
   source,
   level,
-  selectedSourceIds,
-  onSourceSelection,
 }: ExplorerTreeItemProps) {
   const childrenId = useId();
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const children = source.subList ?? [];
-  const hasChildren = children.length > 0;
-  const isSelected = selectedSourceIds.has(source.dsId);
+  const isSelected = useMapSourceStore((state) =>
+    Boolean(state.selectedSources[source.dsId]),
+  );
 
-  if (!hasChildren) {
+  const setSourceSelected = useMapSourceStore(
+    (state) => state.setSourceSelected,
+  );
+
+  const children: DisplaySource[] =
+    source.dsType === "list" ? (source.subList ?? []) : [];
+
+  const hasChildren = source.dsType === "list" && children.length > 0;
+
+  function toggleExpanded() {
+    setIsExpanded((currentValue) => !currentValue);
+  }
+
+  if (source.dsType === "excel") {
     return (
-      <li
-        role="treeitem"
-        aria-level={level + 1}
-        aria-selected={source.dsType === "excel" ? false : isSelected}
-      >
-        {source.dsType === "excel" ? (
-          <ExplorerTreeLink source={source} level={level} />
-        ) : (
-          <ExplorerTreeCheckbox
-            source={source}
-            checked={isSelected}
-            level={level}
-            onCheckedChange={onSourceSelection}
-          />
-        )}
+      <li role="treeitem" aria-level={level + 1} aria-selected={false}>
+        <ExplorerTreeLink source={source} level={level} />
       </li>
     );
   }
 
-  function toggleExpanded() {
-    setIsExpanded((currentValue) => !currentValue);
+  if (source.dsType === "raster" || source.dsType === "geojson") {
+    return (
+      <li role="treeitem" aria-level={level + 1} aria-selected={isSelected}>
+        <ExplorerTreeCheckbox
+          source={source}
+          checked={isSelected}
+          level={level}
+          onCheckedChange={setSourceSelected}
+        />
+      </li>
+    );
+  }
+
+  if (!hasChildren) {
+    return (
+      <li role="treeitem" aria-level={level + 1} aria-selected={false}>
+        <div
+          className={`relative flex min-h-6 items-center gap-3 ${
+            level > 0 ? "pl-7" : ""
+          }`}
+        >
+          {level > 0 && (
+            <span
+              className="pointer-events-none absolute left-0 top-1/2 h-px w-5 -translate-y-1/2 bg-[#596362]"
+              aria-hidden="true"
+            />
+          )}
+
+          <span className="text-sm text-[#7B8783]">{source.dsLabel}</span>
+        </div>
+      </li>
+    );
   }
 
   return (
@@ -69,6 +96,7 @@ export default function ExplorerTreeItem({
             aria-hidden="true"
           />
         )}
+
         <button
           type="button"
           className="flex shrink-0 items-center justify-center rounded text-xl font-semibold leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
@@ -81,7 +109,7 @@ export default function ExplorerTreeItem({
           aria-expanded={isExpanded}
           onClick={toggleExpanded}
         >
-          <span aria-hidden="true" className="text-[#7B8783] font-normal">
+          <span aria-hidden="true" className="font-normal text-[#7B8783]">
             {isExpanded ? "−" : "+"}
           </span>
         </button>
@@ -114,8 +142,6 @@ export default function ExplorerTreeItem({
                 key={child.dsId}
                 source={child}
                 level={level + 1}
-                selectedSourceIds={selectedSourceIds}
-                onSourceSelection={onSourceSelection}
               />
             ))}
           </ul>

@@ -3,15 +3,11 @@ import ExplorerTreeItem from "./explorer-tree-item";
 
 export type ExplorerTreeProps = {
   sources: DisplaySource[];
-  selectedSourceIds: Set<string>;
-  onSourceSelection: (source: DisplaySource, checked: boolean) => void;
   level?: number;
 };
 
 export default function ExplorerTree({
   sources,
-  selectedSourceIds,
-  onSourceSelection,
   level = 0,
 }: ExplorerTreeProps) {
   return (
@@ -20,13 +16,7 @@ export default function ExplorerTree({
       role={level === 0 ? "tree" : "group"}
     >
       {sources.map((source) => (
-        <ExplorerTreeItem
-          key={source.dsId}
-          source={source}
-          level={level}
-          selectedSourceIds={selectedSourceIds}
-          onSourceSelection={onSourceSelection}
-        />
+        <ExplorerTreeItem key={source.dsId} source={source} level={level} />
       ))}
     </ul>
   );

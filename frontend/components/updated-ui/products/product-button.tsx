@@ -1,26 +1,70 @@
 "use client";
 
+import { useActiveProductStore } from "@/stores/active-product-store";
 import LogoHeader from "../logo-header";
 
-export default function ProductButton(props: {
+export type ProductButtonProps = {
+  productId: string;
   productName: string;
   src: string;
   height: number;
   width: number;
-}) {
+  initialProductId?: string;
+};
+
+export default function ProductButton({
+  productId,
+  productName,
+  src,
+  height,
+  width,
+  initialProductId,
+}: ProductButtonProps) {
+  const activeProductId = useActiveProductStore(
+    (state) => state.activeProductId,
+  );
+
+  const setActiveProductId = useActiveProductStore(
+    (state) => state.setActiveProductId,
+  );
+
+  const currentProductId = activeProductId ?? initialProductId;
+
+  const isActive = currentProductId === productId;
+
   return (
-    <button className="flex justify-between items-center gap-4 cursor-pointer rounded-2xl h-[60px] w-[270px] border-[#596362] border-1 hover:border-blue-600 hover:border-2 px-2">
+    <button
+      type="button"
+      aria-pressed={isActive}
+      aria-label={`Select ${productName}`}
+      onClick={() => setActiveProductId(productId)}
+      className={`flex h-[60px] w-[270px] cursor-pointer items-center justify-between gap-4 rounded-2xl px-2 transition-colors duration-150 ${
+        isActive
+          ? "border-2 border-blue-500"
+          : "border border-[#596362] hover:border-blue-500"
+      }`}
+    >
       <LogoHeader
-        src={props.src}
-        height={props.height}
-        width={props.width}
-        label={props.productName}
+        src={src}
+        height={height}
+        width={width}
+        label={productName}
         rootDivDefaultStyle={false}
-        rootDivStyle="flex justify-end items-center gap-4"
-        titleStyle="text-sm text-left text-white font-medium"
+        rootDivStyle="flex items-center justify-end gap-4"
+        titleStyle={`text-left text-sm font-medium transition-colors duration-150 ${
+          isActive ? "text-blue-500" : "text-white"
+        }`}
         titleHeadingVariant="h3"
-      ></LogoHeader>
-      <p className="text-[#7B8783] text-[16px] font-semibold">{"›"}</p>
+      />
+
+      <span
+        className={`text-[16px] font-semibold transition-colors duration-150 ${
+          isActive ? "text-blue-500" : "text-[#7B8783]"
+        }`}
+        aria-hidden="true"
+      >
+        ›
+      </span>
     </button>
   );
 }
