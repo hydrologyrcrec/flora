@@ -27,7 +27,7 @@ export default function Dashboard() {
             initialProductId={initialProductId}
             height={20}
             width={30}
-            rootDivStyle="h-full w-full flex flex-col justify-center items-center gap-3 py-4"
+            rootDivStyle="h-full w-full flex flex-col justify-center items-center gap-2 pt-2 pb-4"
             titleStyle="text-lg font-semibold text-left w-full px-4"
           />
         </div>

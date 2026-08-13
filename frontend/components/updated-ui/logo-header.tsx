@@ -11,6 +11,7 @@ export type LogoHeaderProps = {
   rootDivStyle?: string;
   titleStyle?: string;
   titleHeadingVariant: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  titleScrollOnHover?: boolean;
 };
 
 export default function LogoHeader(props: LogoHeaderProps) {
@@ -19,12 +20,18 @@ export default function LogoHeader(props: LogoHeaderProps) {
       className={props.rootDivStyle}
       rootDivDefaultStyle={props.rootDivDefaultStyle ?? true}
     >
-      <Logo src={props.src} height={props.height} width={props.width}></Logo>
-      <Title
-        name={props.label}
-        titleStyle={props.titleStyle ?? ""}
-        titleHeadingVariant={props.titleHeadingVariant}
-      ></Title>
+      <div className="shrink-0">
+        <Logo src={props.src} height={props.height} width={props.width} />
+      </div>
+
+      <div className="min-w-0">
+        <Title
+          name={props.label}
+          titleStyle={props.titleStyle ?? ""}
+          titleHeadingVariant={props.titleHeadingVariant}
+          titleScrollOnHover={props.titleScrollOnHover}
+        />
+      </div>
     </FeatureContainer>
   );
 }

@@ -1,4 +1,4 @@
-import { Product } from "@/types/main";
+import type { Product } from "@/types/main";
 import FeatureTitle from "./updated-ui/active-product/feature-title";
 import FeatureContainer from "./updated-ui/feature-container";
 import ProductInfo from "./updated-ui/active-product/product-info";
@@ -19,15 +19,15 @@ export default function AppActiveProduct({
       <FeatureTitle name="Active Product"></FeatureTitle>
       <ProductInfo
         src={product.pdlogoUrl}
-        height={25}
-        width={50}
+        height={20}
+        width={40}
         label={product.pdLabel}
         titleHeadingVariant="h2"
         pdDescription={product.pdDescription}
         rootDivDefaultStyle={false}
-        rootDivStyle="w-full flex justify-center items-start gap-4"
-        titleStyle="text-lg text-white font-semibold text-left w-full"
-      ></ProductInfo>
+        rootDivStyle="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-4 overflow-hidden"
+        titleStyle="text-left text-xl font-semibold text-white"
+      />
       <MetadataList metadataList={product.pdMetadata}></MetadataList>
       <Explorer mapList={product.pdDisplaySources}></Explorer>
     </FeatureContainer>

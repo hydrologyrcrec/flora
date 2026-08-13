@@ -1,92 +1,114 @@
-// components/CogTiffViewer.tsx
 "use client";
 
 import { useEffect } from "react";
 import { useMap } from "react-leaflet";
+import parseGeoraster from "georaster";
 import GeoRasterLayer from "georaster-layer-for-leaflet";
-import georaster from "georaster";
 
-export default function COGViewer({ url }: { url: string }) {
+export type COGViewerProps = {
+  url: string;
+  opacity?: number;
+  resolution?: number;
+  fitBounds?: boolean;
+};
+
+const TRANSPARENT_PIXEL = "rgba(0, 0, 0, 0)";
+
+const MIN_PIXEL_VALUE = 0;
+const MAX_PIXEL_VALUE = 1000;
+const GAMMA = 0.7;
+
+function pixelValueToColor(values: number[]): string {
+  const value = values[0];
+
+  if (value === undefined || !Number.isFinite(value) || value === 0) {
+    return TRANSPARENT_PIXEL;
+  }
+
+  const normalized =
+    (value - MIN_PIXEL_VALUE) / (MAX_PIXEL_VALUE - MIN_PIXEL_VALUE);
+
+  const clamped = Math.min(1, Math.max(0, normalized));
+
+  const gammaCorrected = Math.pow(clamped, GAMMA);
+
+  const grayscaleValue = Math.round(gammaCorrected * 255);
+
+  return `rgb(${grayscaleValue}, ${grayscaleValue}, ${grayscaleValue})`;
+}
+
+function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return String(error);
+}
+
+export default function COGViewer({
+  url,
+  opacity = 1,
+  resolution = 128,
+  fitBounds = false,
+}: COGViewerProps) {
   const map = useMap();
 
   useEffect(() => {
-    let layer: any;
+    let layer: GeoRasterLayer | null = null;
+    let isCancelled = false;
 
-    georaster(url as any)
-      .then((georasterData) => {
-        // For grayscale ramp
-        const min = 1;
-        const max = 8;
+    async function loadRaster() {
+      try {
+        const raster = await parseGeoraster(url);
 
-        // Optional: use this if you want grayscale ramp
-        const grayscaleFn = (values: number[]) => {
-          const val = values[0];
-          const noData = georasterData.noDataValue ?? 0;
-
-          if (val === noData || isNaN(val)) return 'rgba(0, 0, 0, 0)';
-          const scaled = Math.round(((val - min) / (max - min)) * 255);
-          return `rgb(${scaled}, ${scaled}, ${scaled})`;
-        };
-
-        // Recommended: Use custom class-based colors
-        const classColorFn = (values: number[]) => {
-          const val = values[0];
-          const noData = georasterData.noDataValue ?? 0;
-
-          if (val === noData || isNaN(val)) return 'rgba(0, 0, 0, 0)';
-
-          const colors: Record<number, string> = {
-            1: "#313695",
-            2: "#4575b4",
-            3: "#74add1",
-            4: "#abd9e9",
-            5: "#fee090",
-            6: "#f46d43",
-            7: "#d73027",
-            8: "#a50026",
-          };
-          return colors[val] || 'rgba(0, 0, 0, 0)';
-        };
+        /*
+         * The URL may have changed or the component may have
+         * unmounted while the raster was loading.
+         */
+        if (isCancelled) {
+          return;
+        }
 
         layer = new GeoRasterLayer({
-          georaster: georasterData,
-          resolution: 128, // sharper rendering
-          // pixelValuesToColorFn: ([val]) => {
-          //   if (val === 0 || isNaN(val)) return 'rgba(0,0,0,0)';
-          //   const scaled = Math.round((val / 8) * 255); // assuming max 8
-          //   return `rgb(${scaled},${scaled},${scaled})`;
-          // },       
-          pixelValuesToColorFn: ([val]) => {
-            if (val === 0 || isNaN(val)) return 'rgba(0, 0, 0, 0)';
-          
-            const min = 0;
-            const max = 1000;
-          
-            // Scale, then apply nonlinear gamma correction (darker shadows)
-            const normalized = (val - min) / (max - min);
-            const gammaCorrected = Math.pow(normalized, 0.7); // gamma < 1 = darker
-            const scaled = Math.round(gammaCorrected * 255);
-          
-            return `rgb(${scaled}, ${scaled}, ${scaled})`;
-          },                    
-          opacity: 1.0,
+          georaster: raster,
+          resolution,
+          opacity,
+          pixelValuesToColorFn: pixelValueToColor,
         });
 
         layer.addTo(map);
-        map.fitBounds(layer.getBounds());
-      })
-      .catch((error) => {
-        if (error?.message?.includes("EPSG:32767")) {
-          console.warn("Warning: Unrecognized projection EPSG:32767. Map may be misaligned.");
-        } else {
-          console.error(error);
+
+        if (fitBounds) {
+          map.fitBounds(layer.getBounds());
         }
-      });      
+      } catch (error: unknown) {
+        if (isCancelled) {
+          return;
+        }
+
+        const message = getErrorMessage(error);
+
+        if (message.includes("EPSG:32767")) {
+          console.warn(
+            "The COG uses the unrecognized EPSG:32767 projection and may be misaligned.",
+          );
+          return;
+        }
+
+        console.error(`Unable to load COG from "${url}":`, error);
+      }
+    }
+
+    void loadRaster();
 
     return () => {
-      if (layer) map.removeLayer(layer);
+      isCancelled = true;
+
+      if (layer && map.hasLayer(layer)) {
+        map.removeLayer(layer);
+      }
     };
-  }, [url, map]);
+  }, [fitBounds, map, opacity, resolution, url]);
 
   return null;
 }

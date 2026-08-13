@@ -11,6 +11,10 @@ const FLORIDA_BOUNDS: LatLngBoundsExpression = [
 ];
 
 export default function MapViewer() {
+  const s3BaseUrl = process.env.NEXT_PUBLIC_S3_URL;
+  const floodInventoryCogUrl = s3BaseUrl
+    ? `${s3BaseUrl}/cogs/Flood_inventory_map_cog.tif`
+    : null;
   return (
     <div className="h-screen w-full">
       <MapContainer
@@ -36,9 +40,9 @@ export default function MapViewer() {
         />
         <FloridaBoundary />
         <ZoomControl position="bottomright" />
-        <COGViewer
-          url={`${process.env.NEXT_PUBLIC_S3_URL}/cogs/Flood_inventory_map_cog.tif`}
-        ></COGViewer>
+        {floodInventoryCogUrl && (
+          <COGViewer url={floodInventoryCogUrl} resolution={128} opacity={1} />
+        )}
       </MapContainer>
     </div>
   );

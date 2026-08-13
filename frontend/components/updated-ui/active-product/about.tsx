@@ -1,11 +1,9 @@
-export default function About(props: { pdDescription: string }) {
-  return props.pdDescription.length > 0 ? (
-    <p className="w-full overflow-scroll text-sm text-[#B8C1BE] text-left px-1">
-      {props.pdDescription}
+export default function About({ pdDescription }: { pdDescription: string }) {
+  const description = pdDescription.trim() || "No Description Available";
+
+  return (
+    <p className="h-full w-full overflow-y-auto overflow-x-hidden px-1 text-left text-sm text-[#B8C1BE]">
+      {description}
     </p>
-  ) : (
-    <h5 className="font-bold text-[#7B8783] text-sm text-left">
-      No Description Available
-    </h5>
   );
 }
