@@ -3,6 +3,7 @@
 import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
 import FloridaBoundary from "./florida-boundary";
+import COGViewer from "@/components/CogTiffViewer";
 
 const FLORIDA_BOUNDS: LatLngBoundsExpression = [
   [24.2, -87.8], // Southwest
@@ -35,6 +36,9 @@ export default function MapViewer() {
         />
         <FloridaBoundary />
         <ZoomControl position="bottomright" />
+        <COGViewer
+          url={`${process.env.NEXT_PUBLIC_S3_URL}/cogs/Flood_inventory_map_cog.tif`}
+        ></COGViewer>
       </MapContainer>
     </div>
   );

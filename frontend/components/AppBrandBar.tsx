@@ -1,4 +1,4 @@
-import LogoLockup from "./updated-ui/brand-bar/logo-lockup";
+import AppLogoTitle from "./updated-ui/brand-bar/app-logo-title";
 
 export default function AppBrandBar(props: {
   src: string;
@@ -9,13 +9,14 @@ export default function AppBrandBar(props: {
   titleStyle?: string;
 }) {
   return (
-    <LogoLockup
+    <AppLogoTitle
       src={props.src}
       height={props.height}
       width={props.width}
       label={props.label}
       rootDivStyle={props.rootDivStyle}
       titleStyle={props.titleStyle}
-    ></LogoLockup>
+      titleHeadingVariant="h1"
+    ></AppLogoTitle>
   );
 }
