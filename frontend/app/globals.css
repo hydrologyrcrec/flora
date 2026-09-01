@@ -125,6 +125,19 @@ html, body {
   text-decoration: underline;
 }
 
+.hide-scrollbar {
+  /* Firefox */
+  scrollbar-width: none;
+
+  /* Internet Explorer and older Edge */
+  -ms-overflow-style: none;
+}
+
+/* Chrome, Safari, and modern Edge */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);

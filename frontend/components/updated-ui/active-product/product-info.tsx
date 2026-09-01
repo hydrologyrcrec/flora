@@ -15,7 +15,7 @@ export default function ProductInfo(
         </div>
 
         {/* Give the description only the remaining height. */}
-        <div className="min-h-0 w-full flex-1 overflow-hidden">
+        <div className="min-h-0 w-full flex-1 hide-scrollbar overflow-hidden">
           <About pdDescription={props.pdDescription} />
         </div>
       </div>

@@ -1,20 +1,107 @@
 "use client";
 
-import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
+import { useMemo } from "react";
+import {
+  MapContainer,
+  TileLayer,
+  ZoomControl,
+} from "react-leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
-import FloridaBoundary from "./florida-boundary";
+
+import type {
+  DisplaySource,
+  MapDisplaySource,
+} from "@/types/main";
+import { useMapSourceStore } from "@/stores/map-source-store";
 import COGViewer from "@/components/CogTiffViewer";
+import GeoJsonViewer from "@/components/GeoJsonViewer";
+import FloridaBoundary from "./florida-boundary";
 
 const FLORIDA_BOUNDS: LatLngBoundsExpression = [
-  [24.2, -87.8], // Southwest
-  [32.1, -79.8], // Northeast
+  [24.2, -87.8],
+  [32.1, -79.8],
 ];
 
+const S3_BASE_URL =
+  process.env.NEXT_PUBLIC_S3_URL?.replace(/\/$/, "");
+
+function isRasterSource(
+  source: DisplaySource,
+): source is MapDisplaySource {
+  return source.dsType === "raster";
+}
+
+function isGeoJsonSource(
+  source: DisplaySource,
+): source is MapDisplaySource {
+  return source.dsType === "geojson";
+}
+
+function getRasterUrl(
+  source: MapDisplaySource,
+): string | null {
+  if (source.dsType !== "raster") {
+    return null;
+  }
+
+  const directUrl = source.dsUrl.trim();
+
+  if (directUrl) {
+    return directUrl;
+  }
+
+  if (!S3_BASE_URL) {
+    return null;
+  }
+
+  return `${S3_BASE_URL}/cogs/${encodeURIComponent(
+    source.fileName,
+  )}`;
+}
+
+function getGeoJsonUrl(
+  source: MapDisplaySource,
+): string | null {
+  if (source.dsType !== "geojson") {
+    return null;
+  }
+
+  const directUrl = source.dsUrl.trim();
+
+  if (directUrl) {
+    return directUrl;
+  }
+
+  if (!S3_BASE_URL) {
+    return null;
+  }
+
+  return `${S3_BASE_URL}/geojson/${encodeURIComponent(
+    source.fileName,
+  )}`;
+}
+
 export default function MapViewer() {
-  const s3BaseUrl = process.env.NEXT_PUBLIC_S3_URL;
-  const floodInventoryCogUrl = s3BaseUrl
-    ? `${s3BaseUrl}/cogs/Flood_inventory_map_cog.tif`
-    : null;
+  const selectedSources = useMapSourceStore(
+    (state) => state.selectedSources,
+  );
+
+  const selectedCogs = useMemo(
+    () =>
+      Object.values(selectedSources).filter(
+        isRasterSource,
+      ),
+    [selectedSources],
+  );
+
+  const selectedGeoJsonLayers = useMemo(
+    () =>
+      Object.values(selectedSources).filter(
+        isGeoJsonSource,
+      ),
+    [selectedSources],
+  );
+
   return (
     <div className="h-screen w-full">
       <MapContainer
@@ -38,11 +125,47 @@ export default function MapViewer() {
           maxNativeZoom={18}
           maxZoom={18}
         />
+
+        {selectedCogs.map((source, index) => {
+          const url = getRasterUrl(source);
+
+          if (!url) {
+            return null;
+          }
+
+          return (
+            <COGViewer
+              key={source.dsId}
+              url={url}
+              resolution={128}
+              opacity={1}
+              fitBounds={false}
+              zIndex={200 + index}
+            />
+          );
+        })}
+
+        {selectedGeoJsonLayers.map((source) => {
+          const url = getGeoJsonUrl(source);
+
+          if (!url) {
+            return null;
+          }
+
+          return (
+            <GeoJsonViewer
+              key={source.dsId}
+              url={url}
+              fitBounds={false}
+              showPopups
+            />
+          );
+        })}
+
+        {/* Keep the Florida outline above product layers. */}
         <FloridaBoundary />
+
         <ZoomControl position="bottomright" />
-        {floodInventoryCogUrl && (
-          <COGViewer url={floodInventoryCogUrl} resolution={128} opacity={1} />
-        )}
       </MapContainer>
     </div>
   );

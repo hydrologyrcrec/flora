@@ -8,7 +8,7 @@ export type MetadataListProps = {
 export default function MetadataList({ metadataList }: MetadataListProps) {
   return (
     <>
-      <div className="px-4 h-[160px] w-full flex flex-col gap-2 justify-start overflow-scroll">
+      <div className="px-4 h-[160px] w-full flex flex-col gap-2 justify-start hide-scrollbar overflow-scroll">
         {metadataList.length > 0 ? (
           metadataList.map((metaData: Metadata) => (
             <StaticMetadata

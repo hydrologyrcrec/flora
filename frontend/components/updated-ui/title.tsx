@@ -73,7 +73,7 @@ export default function Title({
     : undefined;
 
   return (
-    <div ref={viewportRef} className="min-w-0 w-full overflow-hidden">
+    <div ref={viewportRef} className="min-w-0 w-full hide-scrollbar overflow-hidden">
       <Heading className={`m-0 whitespace-nowrap ${titleStyle}`}>
         <span
           ref={textRef}

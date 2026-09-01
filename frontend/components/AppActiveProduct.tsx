@@ -25,7 +25,7 @@ export default function AppActiveProduct({
         titleHeadingVariant="h2"
         pdDescription={product.pdDescription}
         rootDivDefaultStyle={false}
-        rootDivStyle="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-4 overflow-hidden"
+        rootDivStyle="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-4 hide-scrollbar overflow-hidden"
         titleStyle="text-left text-xl font-semibold text-white"
       />
       <MetadataList metadataList={product.pdMetadata}></MetadataList>

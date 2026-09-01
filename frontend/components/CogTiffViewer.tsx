@@ -10,6 +10,7 @@ export type COGViewerProps = {
   opacity?: number;
   resolution?: number;
   fitBounds?: boolean;
+  zIndex?: number;
 };
 
 const TRANSPARENT_PIXEL = "rgba(0, 0, 0, 0)";
@@ -50,6 +51,7 @@ export default function COGViewer({
   opacity = 1,
   resolution = 128,
   fitBounds = false,
+  zIndex = 200,
 }: COGViewerProps) {
   const map = useMap();
 
@@ -73,6 +75,7 @@ export default function COGViewer({
           georaster: raster,
           resolution,
           opacity,
+          zIndex,
           pixelValuesToColorFn: pixelValueToColor,
         });
 
@@ -108,7 +111,7 @@ export default function COGViewer({
         map.removeLayer(layer);
       }
     };
-  }, [fitBounds, map, opacity, resolution, url]);
+  }, [fitBounds, map, opacity, resolution, url, zIndex]);
 
   return null;
 }

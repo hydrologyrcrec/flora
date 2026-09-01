@@ -55,7 +55,7 @@ export function AppSidebar() {
   }
 
   return (
-    <SidebarProvider className="fixed right-0 top-[60px] z-30 h-[200vh] w-[380px] overflow-scroll bg-white">
+    <SidebarProvider className="fixed right-0 top-[60px] z-30 h-[200vh] w-[380px] hide-scrollbar overflow-scroll bg-white">
       {visibleTiff && (
         <div className="fixed left-0 top-[60px] z-10 h-screen w-full">
           <LeafletMapWithCOG file={visibleTiff} />
@@ -64,9 +64,9 @@ export function AppSidebar() {
 
       <Sidebar
         side="right"
-        className="fixed right-0 top-[60px] w-[380px] overflow-scroll bg-white pb-18"
+        className="fixed right-0 top-[60px] w-[380px] hide-scrollbar overflow-scroll bg-white pb-18"
       >
-        <SidebarMenu className="h-[100vh] overflow-scroll bg-white pt-4">
+        <SidebarMenu className="h-[100vh] hide-scrollbar overflow-scroll bg-white pt-4">
           <SidebarCollapsibleSection
             open={state.drawState}
             onOpenChange={(open) =>
@@ -83,7 +83,7 @@ export function AppSidebar() {
               </span>
             }
             indentContent
-            contentClassName="max-h-screen overflow-scroll"
+            contentClassName="max-h-screen hide-scrollbar overflow-scroll"
           >
             <SidebarMenu>
               <SidebarCollapsibleSection
@@ -98,7 +98,7 @@ export function AppSidebar() {
                 icon={<Database className="h-4 w-4" />}
                 title={<span className="text-sm">Florida Stations (Data)</span>}
                 indentContent
-                contentClassName="h-fit max-h-[50vh] overflow-scroll"
+                contentClassName="h-fit max-h-[50vh] hide-scrollbar overflow-scroll"
               >
                 <StationList />
               </SidebarCollapsibleSection>
@@ -114,7 +114,7 @@ export function AppSidebar() {
                 }
                 icon={<ChartNoAxesCombined className="h-4 w-4" />}
                 title={<span className="text-sm">AI Model (Results)</span>}
-                contentClassName="max-h-screen overflow-scroll"
+                contentClassName="max-h-screen hide-scrollbar overflow-scroll"
               >
                 <SidebarMenuSub>
                   <SidebarCollapsibleSection
@@ -133,7 +133,7 @@ export function AppSidebar() {
                       <span className="text-sm">1. NBEATS Model (SW)</span>
                     }
                     indentContent
-                    contentClassName="h-fit max-h-[50vh] overflow-scroll"
+                    contentClassName="h-fit max-h-[50vh] hide-scrollbar overflow-scroll"
                   >
                     <SWStationList />
                   </SidebarCollapsibleSection>
@@ -152,7 +152,7 @@ export function AppSidebar() {
                     }
                     title={<span className="text-sm">2. NHITS Model (GW)</span>}
                     indentContent
-                    contentClassName="max-h-screen overflow-scroll"
+                    contentClassName="max-h-screen hide-scrollbar overflow-scroll"
                   >
                     <p className="pt-2 text-sm text-neutral-500">Coming Soon</p>
                   </SidebarCollapsibleSection>
@@ -173,7 +173,7 @@ export function AppSidebar() {
                       <span className="text-sm">3. Best Model Performance</span>
                     }
                     indentContent
-                    contentClassName="max-h-screen overflow-scroll"
+                    contentClassName="max-h-screen hide-scrollbar overflow-scroll"
                   >
                     {renderSwGwCheckboxes(swGwList)}
                   </SidebarCollapsibleSection>
@@ -208,7 +208,7 @@ export function AppSidebar() {
                           icon={<Cable className="h-4 w-4" />}
                           indentContent
                           triggerClassName="pt-2"
-                          contentClassName="max-h-screen overflow-scroll pt-2"
+                          contentClassName="max-h-screen hide-scrollbar overflow-scroll pt-2"
                         >
                           {renderTiffCheckboxes(fsmTiffFiles)}
                         </SidebarCollapsibleSection>

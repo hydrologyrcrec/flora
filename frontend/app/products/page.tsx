@@ -8,7 +8,7 @@ export default function Dashboard() {
   const initialProductId = products[0]?.pdId;
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden">
+    <main className="relative h-screen w-screen hide-scrollbar overflow-hidden">
       <AppBackgroundMap />
 
       <div className="pointer-events-none absolute left-8 top-8 z-[10]">
