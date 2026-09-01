@@ -1,3 +1,5 @@
+// File: frontend/components/updated-ui/map-viewer/map-viewer.tsx
+
 "use client";
 
 import { useMemo } from "react";
@@ -16,6 +18,8 @@ import { useMapSourceStore } from "@/stores/map-source-store";
 import COGViewer from "@/components/CogTiffViewer";
 import GeoJsonViewer from "@/components/GeoJsonViewer";
 import FloridaBoundary from "./florida-boundary";
+import PolygonDrawingControls from "./polygon-drawing-controls";
+import PolygonDrawingLayer from "./polygon-drawing-layer";
 
 const FLORIDA_BOUNDS: LatLngBoundsExpression = [
   [24.2, -87.8],
@@ -162,10 +166,13 @@ export default function MapViewer() {
           );
         })}
 
+        <PolygonDrawingLayer />
+
         {/* Keep the Florida outline above product layers. */}
         <FloridaBoundary />
 
-        <ZoomControl position="topright"/>
+        <PolygonDrawingControls />
+        <ZoomControl position="topright" />
       </MapContainer>
     </div>
   );

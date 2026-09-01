@@ -1,3 +1,5 @@
+/* File: frontend/app/globals.css */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -150,7 +152,7 @@ html, body {
   overflow: hidden;
   background-color: #0e1212d3;
   border: 2px solid #596362;
-  border-radius: 1rem; /* rounded-2xl */
+  border-radius: 0.5rem; /* rounded-2xl */
   box-shadow: none;
 }
 
@@ -176,11 +178,62 @@ html, body {
 .map-viewer .leaflet-control-zoom a:hover,
 .map-viewer .leaflet-control-zoom a:focus {
   background-color: rgba(255, 255, 255, 0.08);
-  color: #83e5b5;
+  color: #3b82f6;
 }
 
 /* Disabled zoom state. */
 .map-viewer .leaflet-control-zoom a.leaflet-disabled {
+  background-color: transparent;
+  color: #596362;
+  cursor: default;
+}
+
+/* Polygon drawing controls share the zoom control's visual language. */
+.map-viewer .polygon-drawing-control {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 10px;
+  overflow: hidden;
+  background-color: #0e1212d3;
+  border: 2px solid #596362;
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+.map-viewer .polygon-drawing-control button {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-bottom: 1px solid #596362;
+  background-color: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.map-viewer .polygon-drawing-control button:last-child {
+  border-bottom: 0;
+}
+
+.map-viewer .polygon-drawing-control button:hover:not(:disabled),
+.map-viewer .polygon-drawing-control button:focus-visible,
+.map-viewer .polygon-drawing-control button.is-active {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #3b82f6;
+}
+
+.map-viewer .polygon-drawing-control button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+.map-viewer .polygon-drawing-control button:disabled {
   background-color: transparent;
   color: #596362;
   cursor: default;
@@ -263,3 +316,4 @@ html, body {
     @apply bg-background text-foreground;
   }
 }
+
