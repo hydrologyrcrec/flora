@@ -103,7 +103,7 @@ export default function MapViewer() {
   );
 
   return (
-    <div className="h-screen w-full">
+    <div className="map-viewer h-screen w-full">
       <MapContainer
         bounds={FLORIDA_BOUNDS}
         maxBounds={FLORIDA_BOUNDS}
@@ -165,7 +165,7 @@ export default function MapViewer() {
         {/* Keep the Florida outline above product layers. */}
         <FloridaBoundary />
 
-        <ZoomControl position="bottomright" />
+        <ZoomControl position="topright"/>
       </MapContainer>
     </div>
   );
