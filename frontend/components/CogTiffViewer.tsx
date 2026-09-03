@@ -11,6 +11,7 @@ export type COGViewerProps = {
   resolution?: number;
   fitBounds?: boolean;
   zIndex?: number;
+  pane?: string;
 };
 
 const TRANSPARENT_PIXEL = "rgba(0, 0, 0, 0)";
@@ -52,6 +53,7 @@ export default function COGViewer({
   resolution = 128,
   fitBounds = false,
   zIndex = 200,
+  pane
 }: COGViewerProps) {
   const map = useMap();
 
@@ -77,6 +79,7 @@ export default function COGViewer({
           opacity,
           zIndex,
           pixelValuesToColorFn: pixelValueToColor,
+          ...(pane ? { pane } : {}),
         });
 
         layer.addTo(map);
@@ -111,7 +114,7 @@ export default function COGViewer({
         map.removeLayer(layer);
       }
     };
-  }, [fitBounds, map, opacity, resolution, url, zIndex]);
+  }, [fitBounds, map, opacity, pane, resolution, url, zIndex]);
 
   return null;
 }

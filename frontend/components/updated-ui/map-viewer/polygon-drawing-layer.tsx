@@ -13,14 +13,33 @@ import type { LatLngTuple } from "leaflet";
 
 import { useMapPolygonStore } from "@/stores/map-polygon-store";
 
+import { useMapSourceStore } from "@/stores/map-source-store";
+
 const POLYGON_STYLE = {
-  color: "#83e5b5",
-  fillColor: "#83e5b5",
+  color: "#3b82f6",
+  fillColor: "#3b82f6",
   fillOpacity: 0.2,
   weight: 2,
 };
 
+const BORDER_ONLY_POLYGON_STYLE = {
+  ...POLYGON_STYLE,
+  fillOpacity: 0,
+};
+
 export default function PolygonDrawingLayer() {
+  const hasSelectedMapLayer = useMapSourceStore(
+    (state) =>
+      Object.values(state.selectedSources).some(
+        (source) =>
+          source.dsType === "raster" ||
+          source.dsType === "geojson",
+      ),
+  );
+
+  const activePolygonStyle = hasSelectedMapLayer
+    ? BORDER_ONLY_POLYGON_STYLE
+    : POLYGON_STYLE;
   const coordinates = useMapPolygonStore(
     (state) => state.coordinates,
   );
@@ -56,9 +75,9 @@ export default function PolygonDrawingLayer() {
   return (
     <>
       {isComplete ? (
-        <Polygon positions={latLngs} pathOptions={POLYGON_STYLE} />
+        <Polygon positions={latLngs} pathOptions={activePolygonStyle} />
       ) : (
-        <Polyline positions={latLngs} pathOptions={POLYGON_STYLE} />
+        <Polyline positions={latLngs} pathOptions={activePolygonStyle} />
       )}
 
       {!isComplete &&
@@ -73,7 +92,7 @@ export default function PolygonDrawingLayer() {
               bubblingMouseEvents={false}
               pathOptions={{
                 color: "#ffffff",
-                fillColor: isFirstPoint ? "#83e5b5" : "#0e1212",
+                fillColor: isFirstPoint ? "#3b82f6" : "#0e1212",
                 fillOpacity: 1,
                 weight: 2,
               }}

@@ -12,6 +12,7 @@ export type GeoJsonViewerProps = {
   showPopups?: boolean;
   pathStyle?: PathOptions;
   pointStyle?: CircleMarkerOptions;
+  pane?: string;
 };
 
 const DEFAULT_PATH_STYLE: PathOptions = {
@@ -103,6 +104,7 @@ export default function GeoJsonViewer({
   showPopups = true,
   pathStyle = DEFAULT_PATH_STYLE,
   pointStyle = DEFAULT_POINT_STYLE,
+  pane
 }: GeoJsonViewerProps) {
   const map = useMap();
 
@@ -135,10 +137,23 @@ export default function GeoJsonViewer({
         }
 
         const options: GeoJSONOptions = {
-          style: pathStyle,
+          style: pane
+            ? {
+                ...pathStyle,
+                pane,
+              }
+            : pathStyle,
 
           pointToLayer: (_feature, latlng) =>
-            L.circleMarker(latlng, pointStyle),
+            L.circleMarker(
+              latlng,
+              pane
+                ? {
+                    ...pointStyle,
+                    pane,
+                  }
+                : pointStyle,
+            ),
 
           onEachFeature: (feature, featureLayer) => {
             if (!showPopups) {
@@ -186,7 +201,7 @@ export default function GeoJsonViewer({
         map.removeLayer(layer);
       }
     };
-  }, [fitBounds, map, pathStyle, pointStyle, showPopups, url]);
+  }, [fitBounds, map, pane, pathStyle, pointStyle, showPopups, url]);
 
   return null;
 }

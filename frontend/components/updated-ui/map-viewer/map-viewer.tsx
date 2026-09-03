@@ -21,6 +21,11 @@ import FloridaBoundary from "./florida-boundary";
 import PolygonDrawingControls from "./polygon-drawing-controls";
 import PolygonDrawingLayer from "./polygon-drawing-layer";
 
+import { useMapPolygonStore } from "@/stores/map-polygon-store";
+import LayerClipPane, {
+  SELECTED_LAYER_CLIP_PANE,
+} from "./layer-clip-pane";
+
 const FLORIDA_BOUNDS: LatLngBoundsExpression = [
   [24.2, -87.8],
   [32.1, -79.8],
@@ -90,6 +95,16 @@ export default function MapViewer() {
     (state) => state.selectedSources,
   );
 
+  const shouldClipSelectedLayers = useMapPolygonStore(
+    (state) =>
+      state.isComplete &&
+      state.coordinates.length >= 3,
+  );
+
+  const selectedLayerPane = shouldClipSelectedLayers
+    ? SELECTED_LAYER_CLIP_PANE
+    : undefined;
+
   const selectedCogs = useMemo(
     () =>
       Object.values(selectedSources).filter(
@@ -130,6 +145,8 @@ export default function MapViewer() {
           maxZoom={18}
         />
 
+        <LayerClipPane />
+
         {selectedCogs.map((source, index) => {
           const url = getRasterUrl(source);
 
@@ -145,6 +162,7 @@ export default function MapViewer() {
               opacity={1}
               fitBounds={false}
               zIndex={200 + index}
+              pane={selectedLayerPane}
             />
           );
         })}
@@ -162,6 +180,7 @@ export default function MapViewer() {
               url={url}
               fitBounds={false}
               showPopups
+              pane={selectedLayerPane}
             />
           );
         })}
