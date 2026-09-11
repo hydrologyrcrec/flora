@@ -15,13 +15,13 @@ import type {
   MapDisplaySource,
 } from "@/types/main";
 import { useMapSourceStore } from "@/stores/map-source-store";
+import { useMapPolygonStore } from "@/stores/map-polygon-store";
+
 import COGViewer from "@/components/CogTiffViewer";
 import GeoJsonViewer from "@/components/GeoJsonViewer";
 import FloridaBoundary from "./florida-boundary";
 import PolygonDrawingControls from "./polygon-drawing-controls";
 import PolygonDrawingLayer from "./polygon-drawing-layer";
-
-import { useMapPolygonStore } from "@/stores/map-polygon-store";
 import LayerClipPane, {
   SELECTED_LAYER_CLIP_PANE,
 } from "./layer-clip-pane";
@@ -44,6 +44,12 @@ function isGeoJsonSource(
   source: DisplaySource,
 ): source is MapDisplaySource {
   return source.dsType === "geojson";
+}
+
+function isWebLayerSource(
+  source: DisplaySource,
+): source is MapDisplaySource {
+  return source.dsType === "weblayer";
 }
 
 function getRasterUrl(
@@ -90,6 +96,28 @@ function getGeoJsonUrl(
   )}`;
 }
 
+function getWebLayerUrl(
+  source: MapDisplaySource,
+): string | null {
+  if (source.dsType !== "weblayer") {
+    return null;
+  }
+
+  const baseUrl = source.dsUrl
+    .trim()
+    .replace(/\/+$/, "");
+
+  const fileName = source.fileName.trim();
+
+  if (!baseUrl || !fileName) {
+    return null;
+  }
+
+  return `${baseUrl}/${encodeURIComponent(
+    fileName,
+  )}/MapServer/tile/{z}/{y}/{x}`;
+}
+
 export default function MapViewer() {
   const selectedSources = useMapSourceStore(
     (state) => state.selectedSources,
@@ -121,6 +149,14 @@ export default function MapViewer() {
     [selectedSources],
   );
 
+  const selectedWebLayers = useMemo(
+    () =>
+      Object.values(selectedSources).filter(
+        isWebLayerSource,
+      ),
+    [selectedSources],
+  );
+
   return (
     <div className="map-viewer h-screen w-full">
       <MapContainer
@@ -139,13 +175,40 @@ export default function MapViewer() {
         keyboard
         className="h-full w-full"
       >
+        {/* Basemap must remain below selected layers. */}
         <TileLayer
-          url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}.png"
+          url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          attribution="Esri World Imagery"
           maxNativeZoom={18}
           maxZoom={18}
         />
 
         <LayerClipPane />
+
+        {selectedWebLayers.map((source, index) => {
+          const url = getWebLayerUrl(source);
+
+          if (!url) {
+            return null;
+          }
+
+          const layerProps = selectedLayerPane
+            ? { pane: selectedLayerPane }
+            : {};
+
+          return (
+            <TileLayer
+              key={`${source.dsId}-${
+                shouldClipSelectedLayers ? "clipped" : "full"
+              }`}
+              url={url}
+              attribution="ArcGIS"
+              opacity={1}
+              zIndex={200 + index}
+              {...layerProps}
+            />
+          );
+        })}
 
         {selectedCogs.map((source, index) => {
           const url = getRasterUrl(source);
@@ -161,7 +224,7 @@ export default function MapViewer() {
               resolution={128}
               opacity={1}
               fitBounds={false}
-              zIndex={200 + index}
+              zIndex={300 + index}
               pane={selectedLayerPane}
             />
           );

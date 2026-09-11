@@ -43,7 +43,7 @@ export default function ExplorerTreeItem({
     );
   }
 
-  if (source.dsType === "raster" || source.dsType === "geojson") {
+  if (source.dsType === "raster" || source.dsType === "geojson" || source.dsType === "weblayer") {
     return (
       <li role="treeitem" aria-level={level + 1} aria-selected={isSelected}>
         <ExplorerTreeCheckbox

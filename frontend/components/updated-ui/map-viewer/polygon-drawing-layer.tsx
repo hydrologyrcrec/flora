@@ -33,7 +33,8 @@ export default function PolygonDrawingLayer() {
       Object.values(state.selectedSources).some(
         (source) =>
           source.dsType === "raster" ||
-          source.dsType === "geojson",
+          source.dsType === "geojson" ||
+          source.dsType === "weblayer" ,
       ),
   );
 

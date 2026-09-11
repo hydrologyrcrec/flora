@@ -34,7 +34,7 @@ export type BaseDisplaySource = {
 };
 
 export type MapDisplaySource = BaseDisplaySource & {
-  dsType: "raster" | "geojson";
+  dsType: "raster" | "geojson" | "weblayer";
   dsUrl: string;
   fileName: string;
 };

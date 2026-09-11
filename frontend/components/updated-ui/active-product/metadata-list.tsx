@@ -11,12 +11,17 @@ export default function MetadataList({ metadataList }: MetadataListProps) {
       <div className="px-4 h-[160px] w-full flex flex-col gap-2 justify-start hide-scrollbar overflow-scroll">
         {metadataList.length > 0 ? (
           metadataList.map((metaData: Metadata) => (
-            <StaticMetadata
+            <div
+              key={metaData.mdId}
+              className="shrink-0"
+            >
+              <StaticMetadata
               key={metaData.mdId}
               mdId={metaData.mdId}
               mdLabel={metaData.mdLabel}
               mdValue={metaData.mdValue}
             ></StaticMetadata>
+            </div>
           ))
         ) : (
           <h5 className="font-bold text-[#7B8783] text-sm text-left">
