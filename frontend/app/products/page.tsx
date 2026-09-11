@@ -1,7 +1,10 @@
+// File: frontend/app/products/page.tsx
+
 import AppBackgroundMap from "@/components/AppBackgroundMap";
 import AppBrandBar from "@/components/AppBrandBar";
 import AppProducts from "@/components/AppProducts";
 import ActiveProductPanel from "@/components/updated-ui/active-product/active-product-panel";
+import ArcGisLegend from "@/components/updated-ui/products/arcgis-legend";
 import { products } from "@/data/main";
 
 export default function Dashboard() {
@@ -30,6 +33,8 @@ export default function Dashboard() {
             rootDivStyle="h-full w-full flex flex-col justify-center items-center gap-2 pt-2 pb-4"
             titleStyle="text-lg font-semibold text-left w-full px-4"
           />
+
+          <ArcGisLegend />
         </div>
       </div>
 

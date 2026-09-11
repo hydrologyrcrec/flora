@@ -178,7 +178,6 @@ export default function MapViewer() {
         {/* Basemap must remain below selected layers. */}
         <TileLayer
           url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-          attribution="Esri World Imagery"
           maxNativeZoom={18}
           maxZoom={18}
         />
@@ -202,7 +201,8 @@ export default function MapViewer() {
                 shouldClipSelectedLayers ? "clipped" : "full"
               }`}
               url={url}
-              attribution="ArcGIS"
+              maxNativeZoom={18}
+              maxZoom={18}
               opacity={1}
               zIndex={200 + index}
               {...layerProps}
