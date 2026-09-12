@@ -16,6 +16,7 @@ import type {
 } from "@/types/main";
 import { useMapSourceStore } from "@/stores/map-source-store";
 import { useMapPolygonStore } from "@/stores/map-polygon-store";
+import { getArcGisTileUrl } from "@/lib/arcgis-web-layer";
 
 import COGViewer from "@/components/CogTiffViewer";
 import GeoJsonViewer from "@/components/GeoJsonViewer";
@@ -96,28 +97,6 @@ function getGeoJsonUrl(
   )}`;
 }
 
-function getWebLayerUrl(
-  source: MapDisplaySource,
-): string | null {
-  if (source.dsType !== "weblayer") {
-    return null;
-  }
-
-  const baseUrl = source.dsUrl
-    .trim()
-    .replace(/\/+$/, "");
-
-  const fileName = source.fileName.trim();
-
-  if (!baseUrl || !fileName) {
-    return null;
-  }
-
-  return `${baseUrl}/${encodeURIComponent(
-    fileName,
-  )}/MapServer/tile/{z}/{y}/{x}`;
-}
-
 export default function MapViewer() {
   const selectedSources = useMapSourceStore(
     (state) => state.selectedSources,
@@ -178,6 +157,7 @@ export default function MapViewer() {
         {/* Basemap must remain below selected layers. */}
         <TileLayer
           url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          attribution="Esri World Imagery"
           maxNativeZoom={18}
           maxZoom={18}
         />
@@ -185,7 +165,7 @@ export default function MapViewer() {
         <LayerClipPane />
 
         {selectedWebLayers.map((source, index) => {
-          const url = getWebLayerUrl(source);
+          const url = getArcGisTileUrl(source);
 
           if (!url) {
             return null;
@@ -198,11 +178,12 @@ export default function MapViewer() {
           return (
             <TileLayer
               key={`${source.dsId}-${
-                shouldClipSelectedLayers ? "clipped" : "full"
+                shouldClipSelectedLayers
+                  ? "clipped"
+                  : "full"
               }`}
               url={url}
-              maxNativeZoom={18}
-              maxZoom={18}
+              attribution="ArcGIS"
               opacity={1}
               zIndex={200 + index}
               {...layerProps}

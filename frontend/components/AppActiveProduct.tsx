@@ -28,7 +28,10 @@ export default function AppActiveProduct({
         rootDivStyle="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-4 hide-scrollbar overflow-hidden"
         titleStyle="text-left text-xl font-semibold text-white"
       />
-      <MetadataList metadataList={product.pdMetadata}></MetadataList>
+      <MetadataList
+        metadataList={product.pdMetadata}
+        product={product}
+      />
       <Explorer mapList={product.pdDisplaySources}></Explorer>
     </FeatureContainer>
   );
