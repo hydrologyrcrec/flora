@@ -1,3 +1,5 @@
+// File: frontend/components/updated-ui/active-product/metadata-list.tsx
+
 "use client";
 
 import type { Metadata, Product } from "@/types/main";
@@ -9,18 +11,26 @@ import StaticMetadata from "./static-metadata";
 export type MetadataListProps = {
   metadataList: Metadata[];
   product: Product;
+  mobileFlow?: boolean;
 };
 
 export default function MetadataList({
   metadataList,
   product,
+  mobileFlow = false,
 }: MetadataListProps) {
   const dynamicMetadata = useDynamicMapMetadata(product);
 
   const hasMetadata = dynamicMetadata.length > 0 || metadataList.length > 0;
 
   return (
-    <section className="hide-scrollbar flex max-h-32 w-full shrink-0 flex-col gap-2 overflow-y-auto px-4">
+    <section
+      className={
+        mobileFlow
+          ? "flex w-full shrink-0 flex-col gap-2 px-4"
+          : "hide-scrollbar flex max-h-32 w-full shrink-0 flex-col gap-2 overflow-y-auto px-4"
+      }
+    >
       {hasMetadata ? (
         <>
           {dynamicMetadata.map((metadata) => (

@@ -185,10 +185,10 @@ export default function ArcGisLegend() {
   }
 
   return (
-    <FeatureContainer className="flex max-h-64 w-full shrink-0 flex-col gap-2 py-4">
+    <FeatureContainer className="flex max-h-64 w-full shrink-0 flex-col py-4">
       <FeatureTitle name="Legend" />
 
-      <hr className="mx-auto my-1 w-9/10 border border-[#303938]" />
+      <hr className="mx-4 my-[clamp(0.5rem,1.5dvh,1rem)] shrink-0 border-0 border-t border-[#303938]" />
 
       <div className="hide-scrollbar flex flex-col gap-4 overflow-y-auto px-4">
         {selectedWebLayers.map((source) => (

@@ -2,8 +2,8 @@
 
 "use client";
 
-import { useMemo } from "react";
-import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
+import { useEffect, useMemo } from "react";
+import { MapContainer, TileLayer, ZoomControl, useMap } from "react-leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
 
 import type { DisplaySource, MapDisplaySource } from "@/types/main";
@@ -13,6 +13,7 @@ import { getArcGisTileUrl } from "@/lib/arcgis-web-layer";
 
 import COGViewer from "@/components/CogTiffViewer";
 import GeoJsonViewer from "@/components/GeoJsonViewer";
+
 import FloridaBoundary from "./florida-boundary";
 import PolygonDrawingControls from "./polygon-drawing-controls";
 import PolygonDrawingLayer from "./polygon-drawing-layer";
@@ -73,6 +74,62 @@ function getGeoJsonUrl(source: MapDisplaySource): string | null {
   return `${S3_BASE_URL}/geojson/${encodeURIComponent(source.fileName)}`;
 }
 
+/*
+ * Keeps Florida completely visible when the viewport changes.
+ *
+ * Mobile:  < 768px
+ * Tablet:  768px - 1279px
+ * Desktop: >= 1280px
+ */
+function ResponsiveMapViewport() {
+  const map = useMap();
+
+  useEffect(() => {
+    const updateMapViewport = () => {
+      const width = window.innerWidth;
+
+      let minZoom: number;
+
+      if (width < 768) {
+        minZoom = 5.5;
+      } else if (width <= 1024) {
+        minZoom = 6.25;
+      } else if (width <= 1296) {
+        minZoom = 6.5;
+      } else {
+        minZoom = 7;
+      }
+
+      map.setMinZoom(minZoom);
+      map.setMaxZoom(18);
+
+      /*
+       * Leaflet must recalculate its dimensions after viewport changes.
+       */
+      map.invalidateSize();
+
+      /*
+       * Let Leaflet determine the appropriate zoom needed to show
+       * the complete Florida bounding box.
+       */
+      map.fitBounds(FLORIDA_BOUNDS, {
+        padding: [16, 16],
+        animate: false,
+      });
+    };
+
+    updateMapViewport();
+
+    window.addEventListener("resize", updateMapViewport);
+
+    return () => {
+      window.removeEventListener("resize", updateMapViewport);
+    };
+  }, [map]);
+
+  return null;
+}
+
 export default function MapViewer() {
   const selectedSources = useMapSourceStore((state) => state.selectedSources);
 
@@ -106,8 +163,7 @@ export default function MapViewer() {
         maxBounds={FLORIDA_BOUNDS}
         maxBoundsViscosity={1}
         zoomControl={false}
-        zoom={7}
-        minZoom={7}
+        minZoom={5}
         maxZoom={18}
         scrollWheelZoom
         dragging
@@ -117,6 +173,8 @@ export default function MapViewer() {
         keyboard
         className="h-full w-full"
       >
+        <ResponsiveMapViewport />
+
         {/* Basemap must remain below selected layers. */}
         <TileLayer
           url="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"

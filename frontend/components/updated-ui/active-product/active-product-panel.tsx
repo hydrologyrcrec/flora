@@ -8,12 +8,14 @@ export type ActiveProductPanelProps = {
   products: Product[];
   initialProductId?: string;
   rootDivStyle?: string;
+  mobileFlow?: boolean;
 };
 
 export default function ActiveProductPanel({
   products,
   initialProductId,
   rootDivStyle,
+  mobileFlow = false,
 }: ActiveProductPanelProps) {
   const activeProductId = useActiveProductStore(
     (state) => state.activeProductId,
@@ -29,15 +31,12 @@ export default function ActiveProductPanel({
     return null;
   }
 
-  /*
-   * The key resets local Explorer expansion state whenever
-   * the active product changes.
-   */
   return (
     <AppActiveProduct
       key={activeProduct.pdId}
       rootDivStyle={rootDivStyle}
       product={activeProduct}
+      mobileFlow={mobileFlow}
     />
   );
 }

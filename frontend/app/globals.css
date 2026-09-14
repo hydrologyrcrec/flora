@@ -72,18 +72,38 @@
 
 .products-workspace {
   --products-edge: 0.75rem;
-  --products-panel-width: 18rem;
+  --products-panel-width: 20rem;
   --products-control-gap: 0.75rem;
   --map-control-button-size: 38px;
 }
 
+/* Small screens / larger phones */
 @media (min-width: 640px) {
   .products-workspace {
     --products-edge: 1rem;
   }
 }
 
+/* Narrow desktop / laptop */
 @media (min-width: 1280px) {
+  .products-workspace {
+    --products-edge: 1rem;
+    --products-panel-width: 16rem;
+    --products-control-gap: 0.75rem;
+  }
+}
+
+/* Medium desktop */
+@media (min-width: 1356px) {
+  .products-workspace {
+    --products-edge: 1.5rem;
+    --products-panel-width: 18rem;
+    --products-control-gap: 1rem;
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1536px) {
   .products-workspace {
     --products-edge: 2rem;
     --products-panel-width: 20rem;
@@ -96,16 +116,28 @@
 /* -------------------------------------------------------------------------- */
 
 /*
- * Position Leaflet's top-right control stack immediately to the left
- * of the Active Product panel.
+ * Mobile and tablet:
+ * there is no permanent Active Product panel, so controls sit against
+ * the normal right edge of the map.
  */
 .map-viewer .leaflet-top.leaflet-right {
   top: var(--products-edge);
-  right: calc(
-    var(--products-edge) +
-    var(--products-panel-width) +
-    var(--products-control-gap)
-  );
+  right: var(--products-edge);
+}
+
+/*
+ * Desktop:
+ * place the controls immediately to the left of the permanent
+ * Active Product panel.
+ */
+@media (min-width: 1280px) {
+  .map-viewer .leaflet-top.leaflet-right {
+    right: calc(
+      var(--products-edge) +
+      var(--products-panel-width) +
+      var(--products-control-gap)
+    );
+  }
 }
 
 /*
@@ -134,7 +166,7 @@
 
 /*
  * Shared button geometry.
- * Both control groups now use exactly the same 38px button size.
+ * Both control groups use the same 38px button size.
  */
 .map-viewer .leaflet-control-zoom a,
 .map-viewer .polygon-drawing-control button {
