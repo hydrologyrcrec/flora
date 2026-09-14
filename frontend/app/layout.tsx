@@ -1,4 +1,4 @@
-// app/layout.tsx
+import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { ReactNode } from "react";
 

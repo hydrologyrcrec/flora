@@ -1,3 +1,5 @@
+/* File: frontend/app/globals.css */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -125,6 +127,118 @@ html, body {
   text-decoration: underline;
 }
 
+.hide-scrollbar {
+  /* Firefox */
+  scrollbar-width: none;
+
+  /* Internet Explorer and older Edge */
+  -ms-overflow-style: none;
+}
+
+/* Chrome, Safari, and modern Edge */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Position the zoom control immediately left of the active panel. */
+.map-viewer .leaflet-top.leaflet-right {
+  top: 2rem;
+  right: 340px;
+}
+
+/* Match the active panel container. */
+.map-viewer .leaflet-control-zoom {
+  margin: 0;
+  overflow: hidden;
+  background-color: #0e1212d3;
+  border: 2px solid #596362;
+  border-radius: 0.5rem; /* rounded-2xl */
+  box-shadow: none;
+}
+
+/* Style both zoom buttons. */
+.map-viewer .leaflet-control-zoom a {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-bottom: 1px solid #596362;
+  background-color: transparent;
+  color: #ffffff;
+}
+
+/* Remove the divider from the final button. */
+.map-viewer .leaflet-control-zoom a:last-child {
+  border-bottom: 0;
+}
+
+/* Match the panel's interactive styling. */
+.map-viewer .leaflet-control-zoom a:hover,
+.map-viewer .leaflet-control-zoom a:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #3b82f6;
+}
+
+/* Disabled zoom state. */
+.map-viewer .leaflet-control-zoom a.leaflet-disabled {
+  background-color: transparent;
+  color: #596362;
+  cursor: default;
+}
+
+/* Polygon drawing controls share the zoom control's visual language. */
+.map-viewer .polygon-drawing-control {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 10px;
+  overflow: hidden;
+  background-color: #0e1212d3;
+  border: 2px solid #596362;
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+.map-viewer .polygon-drawing-control button {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-bottom: 1px solid #596362;
+  background-color: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.map-viewer .polygon-drawing-control button:last-child {
+  border-bottom: 0;
+}
+
+.map-viewer .polygon-drawing-control button:hover:not(:disabled),
+.map-viewer .polygon-drawing-control button:focus-visible,
+.map-viewer .polygon-drawing-control button.is-active {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #3b82f6;
+}
+
+.map-viewer .polygon-drawing-control button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}
+
+.map-viewer .polygon-drawing-control button:disabled {
+  background-color: transparent;
+  color: #596362;
+  cursor: default;
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -202,3 +316,4 @@ html, body {
     @apply bg-background text-foreground;
   }
 }
+
