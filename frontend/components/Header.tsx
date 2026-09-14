@@ -13,7 +13,7 @@ export default function Header() {
     drawBtn?.click();
   };
 
-  const handleLogout = async () => {
+  const handleSignout = async () => {
     await apiUrl.post(`/api/auth/logout`, {
       credentials: "include",
     });
@@ -40,10 +40,10 @@ export default function Header() {
         </button>
         <button
           className="cursor-pointer bg-[red] text-white border-none px-3 py-2 rounded text-base hover:bg-red-700 "
-          onClick={handleLogout}
+          onClick={handleSignout}
         >
           {" "}
-          Logout{" "}
+          Signout{" "}
         </button>
       </div>
     </header>
