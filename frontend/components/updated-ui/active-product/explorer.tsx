@@ -12,7 +12,7 @@ export default function Explorer({ mapList }: MapExplorerProps) {
         {mapList.length > 0 ? "Explore" : "No Data/Maps Available"}
       </h5>
 
-      <div className="min-h-0 w-full flex-1 hide-scrollbar overflow-y-auto overflow-x-hidden pr-1">
+      <div className="hide-scrollbar min-h-0 w-full flex-1 overflow-y-auto overflow-x-hidden pr-1">
         <ExplorerTree sources={mapList} />
       </div>
     </section>

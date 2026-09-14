@@ -7,20 +7,14 @@ export default function ProductInfo(
   },
 ) {
   return (
-    <>
-      <div className="flex h-[160px] min-h-0 w-full flex-col items-start gap-2 px-4">
-        {/* Prevent the logo/title row from shrinking. */}
-        <div className="w-full shrink-0">
-          <LogoHeader {...props} titleScrollOnHover={true} />
-        </div>
-
-        {/* Give the description only the remaining height. */}
-        <div className="min-h-0 w-full flex-1 hide-scrollbar overflow-hidden">
-          <About pdDescription={props.pdDescription} />
-        </div>
+    <section className="flex w-full shrink-0 flex-col gap-2 px-4">
+      <div className="w-full shrink-0">
+        <LogoHeader {...props} titleScrollOnHover={true} />
       </div>
 
-      <hr className="mx-auto my-1 w-9/10 border border-[#303938]" />
-    </>
+      <div className="hide-scrollbar max-h-32 w-full overflow-y-auto overflow-x-hidden">
+        <About pdDescription={props.pdDescription} />
+      </div>
+    </section>
   );
 }

@@ -3,17 +3,10 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  MapContainer,
-  TileLayer,
-  ZoomControl,
-} from "react-leaflet";
+import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
 
-import type {
-  DisplaySource,
-  MapDisplaySource,
-} from "@/types/main";
+import type { DisplaySource, MapDisplaySource } from "@/types/main";
 import { useMapSourceStore } from "@/stores/map-source-store";
 import { useMapPolygonStore } from "@/stores/map-polygon-store";
 import { getArcGisTileUrl } from "@/lib/arcgis-web-layer";
@@ -23,39 +16,28 @@ import GeoJsonViewer from "@/components/GeoJsonViewer";
 import FloridaBoundary from "./florida-boundary";
 import PolygonDrawingControls from "./polygon-drawing-controls";
 import PolygonDrawingLayer from "./polygon-drawing-layer";
-import LayerClipPane, {
-  SELECTED_LAYER_CLIP_PANE,
-} from "./layer-clip-pane";
+import LayerClipPane, { SELECTED_LAYER_CLIP_PANE } from "./layer-clip-pane";
 
 const FLORIDA_BOUNDS: LatLngBoundsExpression = [
   [24.2, -87.8],
   [32.1, -79.8],
 ];
 
-const S3_BASE_URL =
-  process.env.NEXT_PUBLIC_S3_URL?.replace(/\/$/, "");
+const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_URL?.replace(/\/$/, "");
 
-function isRasterSource(
-  source: DisplaySource,
-): source is MapDisplaySource {
+function isRasterSource(source: DisplaySource): source is MapDisplaySource {
   return source.dsType === "raster";
 }
 
-function isGeoJsonSource(
-  source: DisplaySource,
-): source is MapDisplaySource {
+function isGeoJsonSource(source: DisplaySource): source is MapDisplaySource {
   return source.dsType === "geojson";
 }
 
-function isWebLayerSource(
-  source: DisplaySource,
-): source is MapDisplaySource {
+function isWebLayerSource(source: DisplaySource): source is MapDisplaySource {
   return source.dsType === "weblayer";
 }
 
-function getRasterUrl(
-  source: MapDisplaySource,
-): string | null {
+function getRasterUrl(source: MapDisplaySource): string | null {
   if (source.dsType !== "raster") {
     return null;
   }
@@ -70,14 +52,10 @@ function getRasterUrl(
     return null;
   }
 
-  return `${S3_BASE_URL}/cogs/${encodeURIComponent(
-    source.fileName,
-  )}`;
+  return `${S3_BASE_URL}/cogs/${encodeURIComponent(source.fileName)}`;
 }
 
-function getGeoJsonUrl(
-  source: MapDisplaySource,
-): string | null {
+function getGeoJsonUrl(source: MapDisplaySource): string | null {
   if (source.dsType !== "geojson") {
     return null;
   }
@@ -92,20 +70,14 @@ function getGeoJsonUrl(
     return null;
   }
 
-  return `${S3_BASE_URL}/geojson/${encodeURIComponent(
-    source.fileName,
-  )}`;
+  return `${S3_BASE_URL}/geojson/${encodeURIComponent(source.fileName)}`;
 }
 
 export default function MapViewer() {
-  const selectedSources = useMapSourceStore(
-    (state) => state.selectedSources,
-  );
+  const selectedSources = useMapSourceStore((state) => state.selectedSources);
 
   const shouldClipSelectedLayers = useMapPolygonStore(
-    (state) =>
-      state.isComplete &&
-      state.coordinates.length >= 3,
+    (state) => state.isComplete && state.coordinates.length >= 3,
   );
 
   const selectedLayerPane = shouldClipSelectedLayers
@@ -113,31 +85,22 @@ export default function MapViewer() {
     : undefined;
 
   const selectedCogs = useMemo(
-    () =>
-      Object.values(selectedSources).filter(
-        isRasterSource,
-      ),
+    () => Object.values(selectedSources).filter(isRasterSource),
     [selectedSources],
   );
 
   const selectedGeoJsonLayers = useMemo(
-    () =>
-      Object.values(selectedSources).filter(
-        isGeoJsonSource,
-      ),
+    () => Object.values(selectedSources).filter(isGeoJsonSource),
     [selectedSources],
   );
 
   const selectedWebLayers = useMemo(
-    () =>
-      Object.values(selectedSources).filter(
-        isWebLayerSource,
-      ),
+    () => Object.values(selectedSources).filter(isWebLayerSource),
     [selectedSources],
   );
 
   return (
-    <div className="map-viewer h-screen w-full">
+    <div className="map-viewer h-full w-full">
       <MapContainer
         bounds={FLORIDA_BOUNDS}
         maxBounds={FLORIDA_BOUNDS}
@@ -178,9 +141,7 @@ export default function MapViewer() {
           return (
             <TileLayer
               key={`${source.dsId}-${
-                shouldClipSelectedLayers
-                  ? "clipped"
-                  : "full"
+                shouldClipSelectedLayers ? "clipped" : "full"
               }`}
               url={url}
               attribution="ArcGIS"

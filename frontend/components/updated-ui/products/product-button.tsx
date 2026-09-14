@@ -38,7 +38,7 @@ export default function ProductButton({
       aria-pressed={isActive}
       aria-label={`Select ${productName}`}
       onClick={() => setActiveProductId(productId)}
-      className={`flex h-[60px] w-[270px] cursor-pointer items-center justify-between gap-4 rounded-2xl px-2 transition-colors duration-150 ${
+      className={`flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 rounded-2xl px-2 transition-colors duration-150 ${
         isActive
           ? "border-2 border-blue-500"
           : "border border-[#596362] hover:border-blue-500"

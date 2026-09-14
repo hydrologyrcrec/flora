@@ -11,40 +11,37 @@ export default function Dashboard() {
   const initialProductId = products[0]?.pdId;
 
   return (
-    <main className="relative h-screen w-screen hide-scrollbar overflow-hidden">
+    <main className="products-workspace relative h-dvh w-full overflow-hidden hide-scrollbar">
       <AppBackgroundMap />
 
-      <div className="pointer-events-none absolute left-8 top-8 z-[10]">
-        <div className="pointer-events-auto flex flex-col gap-5">
-          <AppBrandBar
-            src="/icons/app-logo.png"
-            height={25}
-            width={45}
-            label="FloRA"
-            rootDivStyle="h-[65px] w-[300px] flex justify-center items-center gap-6"
-            titleStyle="font-extralight text-[36px] text-white"
-          />
-
-          <AppProducts
-            products={products}
-            initialProductId={initialProductId}
-            height={20}
-            width={30}
-            rootDivStyle="h-full w-full flex flex-col justify-center items-center gap-2 pt-2 pb-4"
-            titleStyle="text-lg font-semibold text-left w-full px-4"
-          />
-
-          <ArcGisLegend />
-        </div>
-      </div>
-
-      <div className="pointer-events-none absolute right-8 top-8 z-[10]">
-        <div className="pointer-events-auto flex flex-col gap-5">
-          <ActiveProductPanel
-            products={products}
-            initialProductId={initialProductId}
-            rootDivStyle="h-[700px] w-[300px] flex flex-col justify-start items-start gap-2 py-4"
-          />
+      <div className="pointer-events-none absolute inset-0 z-10 p-[var(--products-edge)]">
+        <div className="flex h-full min-h-0 justify-between gap-4">
+          <aside className="hide-scrollbar pointer-events-auto flex max-h-full w-[var(--products-panel-width)] self-start flex-col gap-4 overflow-y-auto">
+            <AppBrandBar
+              src="/icons/app-logo.png"
+              height={25}
+              width={45}
+              label="FloRA"
+              rootDivStyle="flex min-h-16 w-full items-center justify-center gap-4 sm:gap-6"
+              titleStyle="font-extralight text-2xl sm:text-3xl xl:text-4xl text-white"
+            />
+            <AppProducts
+              products={products}
+              initialProductId={initialProductId}
+              height={20}
+              width={30}
+              rootDivStyle="flex w-full shrink-0 flex-col items-stretch gap-2 px-2 py-3"
+              titleStyle="text-lg font-semibold text-left w-full px-4"
+            />
+            <ArcGisLegend />
+          </aside>
+          <aside className="pointer-events-auto h-full min-h-0 w-[var(--products-panel-width)]">
+            <ActiveProductPanel
+              products={products}
+              initialProductId={initialProductId}
+              rootDivStyle="flex h-full min-h-0 w-full flex-col justify-start items-start gap-2 py-4"
+            />
+          </aside>
         </div>
       </div>
     </main>

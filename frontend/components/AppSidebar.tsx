@@ -55,16 +55,16 @@ export function AppSidebar() {
   }
 
   return (
-    <SidebarProvider className="fixed right-0 top-[60px] z-30 h-[200vh] w-[380px] hide-scrollbar overflow-scroll bg-white">
+    <SidebarProvider className="fixed right-0 z-30 w-[380px] hide-scrollbar overflow-scroll bg-white">
       {visibleTiff && (
-        <div className="fixed left-0 top-[60px] z-10 h-screen w-full">
+        <div className="fixed left-0 z-10 h-screen w-full">
           <LeafletMapWithCOG file={visibleTiff} />
         </div>
       )}
 
       <Sidebar
         side="right"
-        className="fixed right-0 top-[60px] w-[380px] hide-scrollbar overflow-scroll bg-white pb-18"
+        className="fixed right-0 w-[380px] hide-scrollbar overflow-scroll bg-white pb-18"
       >
         <SidebarMenu className="h-[100vh] hide-scrollbar overflow-scroll bg-white pt-4">
           <SidebarCollapsibleSection
