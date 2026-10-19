@@ -66,25 +66,7 @@ export const products: Product[] = [
         dsType: "list",
         subList: [
           {
-            dsId: "pds_drainage",
-            dsLabel: "Drainage",
-            dsDescription: "",
-            dsType: "weblayer",
-            dsUrl:
-              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
-            fileName: "Soil_Drainage_Input",
-          },
-          {
-            dsId: "pds_soil_texture",
-            dsLabel: "Soil Texture",
-            dsDescription: "",
-            dsType: "weblayer",
-            dsUrl:
-              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
-            fileName: "Soil_Texture_Input",
-          },
-          {
-            dsId: "pds_water",
+            dsId: "pds_fip_water",
             dsLabel: "Water",
             dsDescription: "",
             dsType: "weblayer",
@@ -93,16 +75,43 @@ export const products: Product[] = [
             fileName: "Water_Input",
           },
           {
-            dsId: "pds_wetland",
-            dsLabel: "Wetland",
+            dsId: "pds_fip_upland_forest",
+            dsLabel: "Upland",
             dsDescription: "",
             dsType: "weblayer",
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
-            fileName: "Wetland_Input",
+            fileName: "Upland_Forest_Input",
           },
           {
-            dsId: "pds_rangeland",
+            dsId: "pds_fip_drainage",
+            dsLabel: "Soil Drainage",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Soil_Drainage_Input",
+          },
+          {
+            dsId: "pds_fip_topography",
+            dsLabel: "Topography",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Topography_FSM_Input",
+          },
+          {
+            dsId: "pds_fip_tiffagri",
+            dsLabel: "Agriculture",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Agriculture_FSM_Input",
+          },
+          {
+            dsId: "pds_fip_rangeland",
             dsLabel: "Rangeland",
             dsDescription: "",
             dsType: "weblayer",
@@ -111,69 +120,231 @@ export const products: Product[] = [
             fileName: "Rangeland_Input",
           },
           {
-            dsId: "pds_upland_forest",
-            dsLabel: "Upland Forest",
+            dsId: "pds_fip_rainfall",
+            dsLabel: "Rainfall",
             dsDescription: "",
             dsType: "weblayer",
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
-            fileName: "Upland_Forest_Input",
+            fileName: "Rainfall_FSM_Input_tif",
           },
           {
-            dsId: "pds_slope",
+            dsId: "pds_fip_soil_texture",
+            dsLabel: "Soil Texture",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Soil_Texture_Input",
+          },
+          {
+            dsId: "pds_fip_twi",
+            dsLabel: "TWI (Topographic Wetness Index)",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "TWI_FSM_Input",
+          },
+          {
+            dsId: "pds_fip_wetland",
+            dsLabel: "Wetland",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Wetland_Input",
+          },
+          {
+            dsId: "pds_fip_slope",
             dsLabel: "Slope",
             dsDescription: "",
-            dsType: "raster",
-            dsUrl: "",
-            fileName: "Slope_cog.tif",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Slope_FSM_Input",
           },
+          // Pending
           {
-            dsId: "pds_lithology",
-            dsLabel: "Lithology",
-            dsDescription: "",
-            dsType: "raster",
-            dsUrl: "",
-            fileName: "Lithology_cog.tif",
-          },
-          {
-            dsId: "pds_urban",
+            dsId: "pds_fip_urban",
             dsLabel: "Urban",
             dsDescription: "",
             dsType: "raster",
             dsUrl: "",
             fileName: "Urban_cog.tif",
           },
+        ],
+      },
+      {
+        dsId: "pds_fsm_output",
+        dsLabel: "Output",
+        dsDescription: "",
+        dsType: "list",
+        subList: [
           {
-            dsId: "pds_tiffagri",
-            dsLabel: "Agriculture",
+            dsId: "pds_fo_fsm",
+            dsLabel: "Flood Inventory Map",
             dsDescription: "",
             dsType: "raster",
             dsUrl: "",
-            fileName: "tiffagri_cog.tif",
+            fileName: "Flood_inventory_map_cog.tif",
           },
+        ],
+      },
+    ],
+  },
+  {
+    pdId: "product_drastic",
+    pdLabel: "Drastic",
+    isPdLogoIcon: true,
+    pdlogoUrl: "/icons/yellow-map.png",
+    pdLegendCategories: [],
+    pdDescription:
+      "Groundwater serves as a critical resource for billions globally, supplying drinking water, agriculture, and ecosystems, yet it faces escalating threats from overuse, pollution, and urbanization. In the United States, Florida is particularly susceptible due to its shallow Surficial Aquifer System (SAS), porous karst geology, and exposure to septic systems, fertilizers, and climate-driven events like hurricanes. Groundwater vulnerability maps are essential for pinpointing high-risk zones and informing region-specific mitigation. \n\
+   Although deep learning models, such as convolutional neural networks (CNNs) and U-Net architectures, have advanced mapping precision over conventional methods by discerning intricate spatial relationships, their opaque nature often erodes trust and hinders implementation. Here, we introduce a hybrid methodology merging CNN and U-Net models with the SHapley Additive exPlanations (SHAP) framework to yield interpretable vulnerability maps. Conducted across Florida, this analysis incorporates seven DRASTIC geospatial parameters, including depth to water, net recharge, aquifer media, soil media, topography, vadose zone impact, and hydraulic conductivity. \n\
+   Model efficacy was evaluated via the area under the receiver operating characteristic curve (AUROC), achieving 88.52% for the CNN and 89.16% for the U-Net, indicating good discriminative performance. SHAP interpretations identified depth to water and topography as paramount factors, with shallow water tables markedly elevating predicted vulnerability. \n\
+   To our knowledge, this is among the first statewide applications in Florida to integrate U-Net with SHAP for interpretable groundwater vulnerability assessment. These results highlight the potential of explainable AI to boost model clarity, build stakeholder assurance, and direct focused strategies for safeguarding aquifers in at-risk coastal environments.",
+    pdMetadata: [
+      {
+        mdId: "product_drastic_md_study_region",
+        mdLabel: "Study Region",
+        mdValue: "Statewide Florida, USA — Surficial Aquifer System (SAS)",
+      },
+      {
+        mdId: "product_drastic_md_output",
+        mdLabel: "Output",
+        mdValue:
+          "Three-class nitrate-vulnerability map: less vulnerable, vulnerable, more vulnerable",
+      },
+      {
+        mdId: "product_drastic_md_spatial_resolution",
+        mdLabel: "Spatial resolution",
+        mdValue: "10 m x 10 m",
+      },
+      {
+        mdId: "product_drastic_md_input_layers",
+        mdLabel: "Input layers",
+        mdValue:
+          "Seven DRASTIC layers: depth to water, net recharge, aquifer media, soil media, topography/slope, vadose-zone impact, and hydraulic conductivity",
+      },
+      {
+        mdId: "product_drastic_md_modeling_type",
+        mdLabel: "Modeling type",
+        mdValue:
+          "Binary pixel-wise semantic segmentation for nitrate vulnerability; probabilities were later grouped into three vulnerability classes",
+      },
+      {
+        mdId: "product_drastic_md_models",
+        mdLabel: "Models evaluated",
+        mdValue:
+          "Baseline 2D CNN and a modified U-Net encoder-decoder with skip connections",
+      },
+      {
+        mdId: "product_drastic_md_primary_data_sources",
+        mdLabel: "Primary data sources",
+        mdValue:
+          "Florida Geographic Data Library (FGDL) for DRASTIC layers; Florida Aquifer Vulnerability Assessment (FAVA) nitrate inventory data for model labels",
+      },
+      {
+        mdId: "product_drastic_md_raster_format",
+        mdLabel: "Raster format",
+        mdValue:
+          "GeoTIFF, co-registered, reprojected to a common coordinate system, and resampled to a 10 m grid",
+      },
+      {
+        mdId: "product_drastic_md_missing_values",
+        mdLabel: "Missing input values",
+        mdValue:
+          "Filled using linear interpolation to maintain raster continuity before model training",
+      },
+      {
+        mdId: "product_drastic_md_data_split",
+        mdLabel: "Data split",
+        mdValue:
+          "70% training, 15% validation, and 15% testing, using fixed random seeds for reproducibility",
+      },
+      {
+        mdId: "product_drastic_md_model_performance",
+        mdLabel: "Model performance",
+        mdValue: "U-Net AUROC: 0.8916; CNN AUROC: 0.8852",
+      },
+      {
+        mdId: "product_drastic_md_explainability",
+        mdLabel: "Explainability",
+        mdValue:
+          "SHAP global and local feature attribution; depth to water and topography were the dominant influences",
+      },
+    ],
+    pdDisplaySources: [
+      {
+        dsId: "pds_drastic_input_params",
+        dsLabel: "Input Parameters",
+        dsDescription: "",
+        dsType: "list",
+        subList: [
           {
-            dsId: "pds_tiffland",
-            dsLabel: "Land",
+            dsId: "pds_dip_depth_to_water",
+            dsLabel: "Depth to Water",
             dsDescription: "",
-            dsType: "raster",
-            dsUrl: "",
-            fileName: "tiffland_cog.tif",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Depth_to_Water_Drastic_Input",
           },
           {
-            dsId: "pds_tw",
-            dsLabel: "TWI (Topographic Wetness Index)",
-            dsType: "raster",
+            dsId: "pds_dip_net_recharge",
+            dsLabel: "Net Recharge",
             dsDescription: "",
-            dsUrl: "",
-            fileName: "TWI_cog.tif",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Net_Recharge_Drastic_Input",
           },
           {
-            dsId: "pds_topo",
+            dsId: "pds_dip_topogrpahy",
             dsLabel: "Topography",
             dsDescription: "",
-            dsType: "raster",
-            dsUrl: "",
-            fileName: "topo_cog.tif",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Topography",
+          },
+          {
+            dsId: "pds_dip_hydraulic_conductivity",
+            dsLabel: "Hydraulic Conductivity",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Hydraulic_Conductivity_Drastic_Input",
+          },
+          // Pending
+          {
+            dsId: "pds_dip_aquifer media",
+            dsLabel: "Aquifer Media",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Aquifer_Media_Drastic_Input",
+          },
+          {
+            dsId: "pds_dip_soil media",
+            dsLabel: "Soil Media",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Soil_Media_Drastic_Input",
+          },
+          {
+            dsId: "pds_dip_vadose_zone",
+            dsLabel: "Vadose Zone",
+            dsDescription: "",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "Vadose_Zone_Drastic_Input",
           },
         ],
       },
@@ -194,16 +365,6 @@ export const products: Product[] = [
         ],
       },
     ],
-  },
-  {
-    pdId: "product_drastic",
-    pdLabel: "Drastic",
-    isPdLogoIcon: true,
-    pdlogoUrl: "/icons/yellow-map.png",
-    pdLegendCategories: [],
-    pdDescription: "",
-    pdMetadata: [],
-    pdDisplaySources: [],
   },
   {
     pdId: "product_red_tide",
