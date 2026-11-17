@@ -185,9 +185,10 @@ export const products: Product[] = [
             dsId: "pds_fo_fsm",
             dsLabel: "Flood Inventory Map",
             dsDescription: "",
-            dsType: "raster",
-            dsUrl: "",
-            fileName: "Flood_inventory_map_cog.tif",
+            dsType: "weblayer",
+            dsUrl:
+              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+            fileName: "FSM_Inventory",
           },
         ],
       },
@@ -356,7 +357,7 @@ export const products: Product[] = [
         subList: [
           {
             dsId: "pds_fsm",
-            dsLabel: "Flood Inventory Map",
+            dsLabel: "Drastic Inventory Map",
             dsDescription: "",
             dsType: "raster",
             dsUrl: "",

@@ -13,7 +13,7 @@ export default function LeafletMapWithCOG({ file }: { file: string }) {
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution="&copy; OpenStreetMap contributors"
+        attribution=""
       />
       <COGViewer url={`${process.env.NEXT_PUBLIC_S3_URL}/cogs/${file}`} />
     </MapContainer>

@@ -18,6 +18,7 @@ import FloridaBoundary from "./florida-boundary";
 import PolygonDrawingControls from "./polygon-drawing-controls";
 import PolygonDrawingLayer from "./polygon-drawing-layer";
 import LayerClipPane, { SELECTED_LAYER_CLIP_PANE } from "./layer-clip-pane";
+import MapAddressSearchControl from "./map-address-search-control";
 
 const FLORIDA_BOUNDS: LatLngBoundsExpression = [
   [24.2, -87.8],
@@ -254,6 +255,7 @@ export default function MapViewer() {
         <FloridaBoundary />
 
         <PolygonDrawingControls />
+        <MapAddressSearchControl />
         <ZoomControl position="topright" />
       </MapContainer>
     </div>
