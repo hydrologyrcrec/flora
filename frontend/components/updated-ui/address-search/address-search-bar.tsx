@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, type KeyboardEvent, useId } from "react";
+import { type FormEvent, type KeyboardEvent, type Ref, useId } from "react";
 
 import { AddressSearchResults } from "./address-search-results";
 import type { AddressSearchBarProps } from "./address-search.types";
@@ -8,9 +8,16 @@ import { SearchSubmitButton } from "./search-submit-button";
 import { useAddressSearch } from "./use-address-search";
 import { useClickOutside } from "./use-click-outside";
 
+type AddressSearchBarViewProps = AddressSearchBarProps & {
+  mobileSheet?: boolean;
+  inputRef?: Ref<HTMLInputElement>;
+};
+
 export function AddressSearchBar({
   onLocationSelected,
-}: AddressSearchBarProps) {
+  mobileSheet = false,
+  inputRef,
+}: AddressSearchBarViewProps) {
   const {
     query,
     results,
@@ -42,18 +49,23 @@ export function AddressSearchBar({
   return (
     <div
       ref={searchContainerRef}
-      className="relative w-[300px] max-w-[calc(100vw-2rem)]"
+      className={
+        mobileSheet
+          ? "flex min-h-0 w-full flex-1 flex-col"
+          : "relative w-[300px] max-w-[calc(100vw-2rem)]"
+      }
     >
       <form
         onSubmit={handleSubmit}
         role="search"
-        className="flex h-10 overflow-hidden rounded-2xl border-2 border-[#596362] bg-[#0e1212d3] shadow-none"
+        className="flex h-10 shrink-0 overflow-hidden rounded-2xl border-2 border-[#596362] bg-[#0e1212d3] shadow-none"
       >
         <label htmlFor={inputId} className="sr-only">
           Search a Florida address
         </label>
 
         <input
+          ref={inputRef}
           id={inputId}
           type="text"
           inputMode="search"
@@ -75,16 +87,20 @@ export function AddressSearchBar({
         <p
           id={errorId}
           role="alert"
-          className="absolute right-0 top-12 z-[2000] m-0 rounded-lg border border-[#596362] bg-[#0e1212f2] px-3 py-2 text-xs text-red-300"
+          className={
+            mobileSheet
+              ? "m-0 mt-3 rounded-lg border border-[#596362] bg-[#0e1212f2] px-3 py-2 text-xs text-red-300"
+              : "absolute right-0 top-12 z-[2000] m-0 rounded-lg border border-[#596362] bg-[#0e1212f2] px-3 py-2 text-xs text-red-300"
+          }
         >
           {error}
         </p>
       )}
-
       <AddressSearchResults
         id={resultsId}
         results={results}
         onSelect={selectResult}
+        mobileSheet={mobileSheet}
       />
     </div>
   );

@@ -1,9 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useState, useRef } from "react";
+import { createPortal, flushSync } from "react-dom";
 import { Control, DomEvent, DomUtil } from "leaflet";
 import { useMap } from "react-leaflet";
+import { SearchIcon } from "@/components/updated-ui/address-search/search-icon";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 import { AddressSearchBar } from "@/components/updated-ui/address-search/address-search-bar";
 import type { GeocodeResult } from "@/components/updated-ui/address-search/address-search.types";
@@ -28,6 +35,57 @@ function isBoundingBox(
 
 export default function MapAddressSearchControl() {
   const map = useMap();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [sheetViewport, setSheetViewport] = useState<{
+    bottom: number;
+    height: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const desktopView = window.matchMedia("(min-width: 768px)");
+
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileOpen(false);
+      }
+    };
+
+    desktopView.addEventListener("change", closeOnDesktop);
+
+    return () => {
+      desktopView.removeEventListener("change", closeOnDesktop);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      setSheetViewport(null);
+      return;
+    }
+
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+
+    const updateViewport = () => {
+      setSheetViewport({
+        bottom: Math.max(
+          0,
+          window.innerHeight - viewport.offsetTop - viewport.height,
+        ),
+        height: Math.min(window.innerHeight * 0.72, viewport.height),
+      });
+    };
+
+    updateViewport();
+    viewport.addEventListener("resize", updateViewport);
+    viewport.addEventListener("scroll", updateViewport);
+
+    return () => {
+      viewport.removeEventListener("resize", updateViewport);
+      viewport.removeEventListener("scroll", updateViewport);
+    };
+  }, [mobileOpen]);
 
   const [controlContainer, setControlContainer] =
     useState<HTMLDivElement | null>(null);
@@ -62,6 +120,10 @@ export default function MapAddressSearchControl() {
     };
 
     control.addTo(map);
+    const element = control.getContainer();
+    if (element) {
+      element.parentElement?.prepend(element);
+    }
 
     return () => {
       control.remove();
@@ -70,7 +132,10 @@ export default function MapAddressSearchControl() {
 
   const handleLocationSelected = useCallback(
     (result: GeocodeResult) => {
+      setMobileOpen(false);
+
       if (isBoundingBox(result.boundingBox)) {
+        // Keep the rest unchanged.
         const [south, north, west, east] = result.boundingBox;
 
         map.fitBounds(
@@ -98,8 +163,61 @@ export default function MapAddressSearchControl() {
     return null;
   }
 
-  return createPortal(
-    <AddressSearchBar onLocationSelected={handleLocationSelected} />,
-    controlContainer,
+  return (
+    <>
+      {createPortal(
+        <>
+          <div className="hidden md:block">
+            <AddressSearchBar onLocationSelected={handleLocationSelected} />
+          </div>
+
+          <button
+            type="button"
+            className="mobile-address-search-button md:hidden"
+            aria-label="Search address"
+            aria-expanded={mobileOpen}
+            onClick={() => {
+              flushSync(() => setMobileOpen(true));
+              inputRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <SearchIcon className="h-[18px] w-[18px]" />
+          </button>
+        </>,
+        controlContainer,
+      )}
+
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetContent
+          side="bottom"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            inputRef.current?.focus({ preventScroll: true });
+          }}
+          style={
+            sheetViewport
+              ? {
+                  bottom: sheetViewport.bottom,
+                  height: sheetViewport.height,
+                  maxHeight: sheetViewport.height,
+                }
+              : undefined
+          }
+          className="h-[72dvh] max-h-[72dvh] w-full gap-3 overflow-hidden border-x-0 border-b-0 border-t-2 border-[#596362] bg-[#0e1212f2] p-3 pt-12 text-white shadow-xl sm:max-w-none [&>button]:text-white"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Search an address</SheetTitle>
+          </SheetHeader>
+
+          <div className="flex min-h-0 flex-1 flex-col">
+            <AddressSearchBar
+              mobileSheet
+              inputRef={inputRef}
+              onLocationSelected={handleLocationSelected}
+            />
+          </div>
+        </SheetContent>
+      </Sheet>
+    </>
   );
 }

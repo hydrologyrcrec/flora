@@ -10,7 +10,8 @@ export function AddressSearchResults({
   id,
   results,
   onSelect,
-}: AddressSearchResultsProps) {
+  mobileSheet = false,
+}: AddressSearchResultsProps & { mobileSheet?: boolean }) {
   if (results.length === 0) {
     return null;
   }
@@ -19,7 +20,11 @@ export function AddressSearchResults({
     <ul
       id={id}
       aria-label="Address search results"
-      className="absolute left-0 right-0 top-12 z-[2000] m-0 max-h-[270px] list-none overflow-y-auto rounded-2xl border-2 border-[#596362] bg-[#0e1212f2] p-1.5 shadow-none"
+      className={
+        mobileSheet
+          ? "m-0 mt-3 min-h-0 w-full flex-1 list-none overflow-y-auto rounded-2xl border-2 border-[#596362] bg-[#0e1212f2] p-1.5 shadow-none"
+          : "absolute left-0 right-0 top-12 z-[2000] m-0 max-h-[270px] list-none overflow-y-auto rounded-2xl border-2 border-[#596362] bg-[#0e1212f2] p-1.5 shadow-none"
+      }
     >
       {results.map((result) => (
         <li key={resultKey(result.lat, result.lng, result.label)}>
