@@ -19,7 +19,9 @@ export default function ExplorerTreeCheckbox({
   }
 
   return (
-    <label className="group relative flex min-h-6 cursor-pointer items-center gap-3 py-1 pl-8">
+    <label
+      className={`group relative flex min-h-6 cursor-pointer items-center gap-3 py-1 ${level > 0 ? "pl-8" : ""}`}
+    >
       {level > 0 && (
         <span
           className="pointer-events-none absolute left-0 top-1/2 h-px w-5 -translate-y-1/2 bg-[#596362]"

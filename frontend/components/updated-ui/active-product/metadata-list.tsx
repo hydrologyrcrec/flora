@@ -28,7 +28,7 @@ export default function MetadataList({
       className={
         mobileFlow
           ? "flex w-full shrink-0 flex-col gap-2 px-4"
-          : "hide-scrollbar flex max-h-32 w-full shrink-0 flex-col gap-2 overflow-y-auto px-4"
+          : "hide-scrollbar flex max-h-96 w-full shrink-0 flex-col gap-2 overflow-y-auto px-4"
       }
     >
       {hasMetadata ? (

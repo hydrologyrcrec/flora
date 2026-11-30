@@ -78,7 +78,7 @@ function CompactBrandBar() {
       src="/icons/app-logo.png"
       height={25}
       width={45}
-      label="FLoRA"
+      label="FloRA"
       rootDivStyle="flex min-h-14 items-center justify-center gap-3 px-4"
       titleStyle="text-2xl font-extralight text-white"
     />
@@ -91,7 +91,7 @@ function DesktopBrandBar() {
       src="/icons/app-logo.png"
       height={25}
       width={45}
-      label="FLoRA"
+      label="FloRA"
       rootDivStyle="flex min-h-16 w-full items-center justify-center gap-4 sm:gap-6"
       titleStyle="text-2xl font-extralight text-white sm:text-3xl xl:text-4xl"
     />
@@ -464,7 +464,7 @@ export default function ProductsWorkspace() {
 
       {mode === "mobile" && (
         <>
-          {/* Keep the same Flora identity in the same top-left location. */}
+          {/* Keep the same FloRA identity in the same top-left location. */}
           <div
             className="
               pointer-events-auto
@@ -520,7 +520,7 @@ export default function ProductsWorkspace() {
   "
             >
               <SheetHeader className="sr-only">
-                <SheetTitle>Flora map information</SheetTitle>
+                <SheetTitle>FloRA map information</SheetTitle>
               </SheetHeader>
 
               {/* Same tabs remain visible inside the opened sheet. */}

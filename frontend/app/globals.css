@@ -233,6 +233,28 @@
   cursor: default;
 }
 
+@keyframes title-hover-pan {
+  0%, 10% {
+    transform: translateX(0);
+  }
+  45%, 55% {
+    transform: translateX(var(--title-scroll-distance));
+  }
+  90%, 100% {
+    transform: translateX(0);
+  }
+}
+
+.title-scroll-viewport:hover .title-hover-scroll {
+  animation: title-hover-pan 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-scroll-viewport:hover .title-hover-scroll {
+    animation: none;
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Application theme                                                          */
 /* -------------------------------------------------------------------------- */

@@ -3,7 +3,7 @@ import "./globals.css";
 import { ReactNode } from "react";
 
 export const metadata = {
-  title: "Flora",
+  title: "FloRA",
   icons: {
     icon: "/icon.ico", // This is required
   },

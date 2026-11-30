@@ -15,7 +15,9 @@ export default function ExplorerTreeLink({
   const hasUrl = Boolean(source.dsUrl);
 
   return (
-    <div className="relative flex min-h-6 items-center gap-3 py-1 pl-8">
+    <div
+      className={`relative flex min-h-6 items-center gap-3 py-1 ${level > 0 ? "pl-8" : ""}`}
+    >
       {level > 0 && (
         <span
           className="pointer-events-none absolute left-0 top-1/2 h-px w-5 -translate-y-1/2 bg-[#596362]"

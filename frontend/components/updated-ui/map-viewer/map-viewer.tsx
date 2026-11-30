@@ -76,50 +76,24 @@ function getGeoJsonUrl(source: MapDisplaySource): string | null {
 }
 
 /*
- * Keeps Florida completely visible when the viewport changes.
- *
- * Mobile:  < 768px
- * Tablet:  768px - 1279px
- * Desktop: >= 1280px
+ * Starts at Florida and updates Leaflet's dimensions on viewport changes.
  */
 function ResponsiveMapViewport() {
   const map = useMap();
 
   useEffect(() => {
     const updateMapViewport = () => {
-      const width = window.innerWidth;
-
-      let minZoom: number;
-
-      if (width < 768) {
-        minZoom = 5.5;
-      } else if (width <= 1024) {
-        minZoom = 6.25;
-      } else if (width <= 1296) {
-        minZoom = 6.5;
-      } else {
-        minZoom = 7;
-      }
-
-      map.setMinZoom(minZoom);
-      map.setMaxZoom(18);
-
       /*
        * Leaflet must recalculate its dimensions after viewport changes.
        */
       map.invalidateSize();
-
-      /*
-       * Let Leaflet determine the appropriate zoom needed to show
-       * the complete Florida bounding box.
-       */
-      map.fitBounds(FLORIDA_BOUNDS, {
-        padding: [16, 16],
-        animate: false,
-      });
     };
 
     updateMapViewport();
+    map.fitBounds(FLORIDA_BOUNDS, {
+      padding: [16, 16],
+      animate: false,
+    });
 
     window.addEventListener("resize", updateMapViewport);
 
@@ -161,10 +135,8 @@ export default function MapViewer() {
     <div className="map-viewer h-full w-full">
       <MapContainer
         bounds={FLORIDA_BOUNDS}
-        maxBounds={FLORIDA_BOUNDS}
-        maxBoundsViscosity={1}
         zoomControl={false}
-        minZoom={5}
+        minZoom={2}
         maxZoom={18}
         scrollWheelZoom
         dragging

@@ -176,21 +176,13 @@ export const products: Product[] = [
         ],
       },
       {
-        dsId: "pds_fsm_output",
-        dsLabel: "Output",
+        dsId: "pds_fsm_flood_inventory_map",
+        dsLabel: "Flood Inventory Map",
         dsDescription: "",
-        dsType: "list",
-        subList: [
-          {
-            dsId: "pds_fo_fsm",
-            dsLabel: "Flood Inventory Map",
-            dsDescription: "",
-            dsType: "weblayer",
-            dsUrl:
-              "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
-            fileName: "FSM_Inventory",
-          },
-        ],
+        dsType: "weblayer",
+        dsUrl:
+          "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
+        fileName: "FSM_Inventory",
       },
     ],
   },
@@ -349,22 +341,22 @@ export const products: Product[] = [
           },
         ],
       },
-      {
-        dsId: "pds_fsm_output",
-        dsLabel: "Output",
-        dsDescription: "",
-        dsType: "list",
-        subList: [
-          {
-            dsId: "pds_fsm",
-            dsLabel: "Drastic Inventory Map",
-            dsDescription: "",
-            dsType: "raster",
-            dsUrl: "",
-            fileName: "Flood_inventory_map_cog.tif",
-          },
-        ],
-      },
+      // {
+      //   dsId: "pds_fsm_output",
+      //   dsLabel: "Output",
+      //   dsDescription: "",
+      //   dsType: "list",
+      //   subList: [
+      //     {
+      //       dsId: "pds_fsm",
+      //       dsLabel: "Drastic Inventory Map",
+      //       dsDescription: "",
+      //       dsType: "raster",
+      //       dsUrl: "",
+      //       fileName: "Flood_inventory_map_cog.tif",
+      //     },
+      //   ],
+      // },
     ],
   },
   {
