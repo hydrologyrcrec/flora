@@ -30,6 +30,7 @@ export type BaseDisplaySource = {
   dsId: string;
   dsLabel: string;
   dsDescription: string;
+  dsCategroical: boolean;
   subList?: DisplaySource[];
 };
 

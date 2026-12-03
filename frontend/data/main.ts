@@ -64,12 +64,14 @@ export const products: Product[] = [
         dsLabel: "Input Parameters",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_fip_water",
             dsLabel: "Water",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Water_Input",
@@ -79,6 +81,7 @@ export const products: Product[] = [
             dsLabel: "Upland",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Upland_Forest_Input",
@@ -88,6 +91,7 @@ export const products: Product[] = [
             dsLabel: "Soil Drainage",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Soil_Drainage_Input",
@@ -97,6 +101,7 @@ export const products: Product[] = [
             dsLabel: "Topography",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Topography_FSM_Input",
@@ -106,6 +111,7 @@ export const products: Product[] = [
             dsLabel: "Agriculture",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Agriculture_FSM_Input",
@@ -115,6 +121,7 @@ export const products: Product[] = [
             dsLabel: "Rangeland",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Rangeland_Input",
@@ -124,6 +131,7 @@ export const products: Product[] = [
             dsLabel: "Rainfall",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Rainfall_FSM_Input_tif",
@@ -133,6 +141,7 @@ export const products: Product[] = [
             dsLabel: "Soil Texture",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Soil_Texture_Input",
@@ -142,6 +151,7 @@ export const products: Product[] = [
             dsLabel: "TWI (Topographic Wetness Index)",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "TWI_FSM_Input",
@@ -151,6 +161,7 @@ export const products: Product[] = [
             dsLabel: "Wetland",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Wetland_Input",
@@ -160,6 +171,7 @@ export const products: Product[] = [
             dsLabel: "Slope",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Slope_FSM_Input",
@@ -170,6 +182,7 @@ export const products: Product[] = [
             dsLabel: "Urban",
             dsDescription: "",
             dsType: "raster",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "Urban_cog.tif",
           },
@@ -180,6 +193,7 @@ export const products: Product[] = [
         dsLabel: "Flood Inventory Map",
         dsDescription: "",
         dsType: "weblayer",
+        dsCategroical: true,
         dsUrl:
           "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
         fileName: "FSM_Inventory",
@@ -274,12 +288,14 @@ export const products: Product[] = [
         dsLabel: "Input Parameters",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_dip_depth_to_water",
             dsLabel: "Depth to Water",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Depth_to_Water_Drastic_Input",
@@ -289,6 +305,7 @@ export const products: Product[] = [
             dsLabel: "Net Recharge",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Net_Recharge_Drastic_Input",
@@ -298,6 +315,7 @@ export const products: Product[] = [
             dsLabel: "Topography",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Topography",
@@ -307,6 +325,7 @@ export const products: Product[] = [
             dsLabel: "Hydraulic Conductivity",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Hydraulic_Conductivity_Drastic_Input",
@@ -317,6 +336,7 @@ export const products: Product[] = [
             dsLabel: "Aquifer Media",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Aquifer_Media_Drastic_Input",
@@ -326,6 +346,7 @@ export const products: Product[] = [
             dsLabel: "Soil Media",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Soil_Media_Drastic_Input",
@@ -335,6 +356,7 @@ export const products: Product[] = [
             dsLabel: "Vadose Zone",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "Vadose_Zone_Drastic_Input",
@@ -431,18 +453,21 @@ export const products: Product[] = [
         dsLabel: "02192023",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_rt_02192023_input_params",
             dsLabel: "Input Parameters",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_rt_02192023_nFLH",
                 dsLabel: "Normalized Fluorescence line height (nFLH)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -451,6 +476,7 @@ export const products: Product[] = [
                 dsLabel: "Chlorophyll concentration (chlora)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -459,6 +485,7 @@ export const products: Product[] = [
                 dsLabel: "Photosynthetically available radiation (par)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -467,6 +494,7 @@ export const products: Product[] = [
                 dsLabel: "Diffuse attenuation coefficient at 490 nm (Kd490)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -475,12 +503,14 @@ export const products: Product[] = [
                 dsLabel: "Remote Sensing Reflectance",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_02192023_Rrs443",
                     dsLabel: "Rrs443",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -489,6 +519,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs469",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -497,6 +528,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs488",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -509,6 +541,7 @@ export const products: Product[] = [
             dsLabel: "Output",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl: "",
             fileName: "",
           },
@@ -519,18 +552,21 @@ export const products: Product[] = [
         dsLabel: "02202023",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_rt_02202023_input_params",
             dsLabel: "Input Parameters",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_rt_02202023_nFLH",
                 dsLabel: "Normalized Fluorescence line height (nFLH)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -539,6 +575,7 @@ export const products: Product[] = [
                 dsLabel: "Chlorophyll concentration (chlora)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -547,6 +584,7 @@ export const products: Product[] = [
                 dsLabel: "Photosynthetically available radiation (par)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -555,6 +593,7 @@ export const products: Product[] = [
                 dsLabel: "Diffuse attenuation coefficient at 490 nm (Kd490)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -563,12 +602,14 @@ export const products: Product[] = [
                 dsLabel: "Remote Sensing Reflectance",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_02202023_Rrs443",
                     dsLabel: "Rrs443",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -577,6 +618,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs469",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -585,6 +627,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs488",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -597,6 +640,7 @@ export const products: Product[] = [
             dsLabel: "Output",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "",
           },
@@ -607,18 +651,21 @@ export const products: Product[] = [
         dsLabel: "02212023",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_rt_02212023_input_params",
             dsLabel: "Input Parameters",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_rt_02212023_nFLH",
                 dsLabel: "Normalized Fluorescence line height (nFLH)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -627,6 +674,7 @@ export const products: Product[] = [
                 dsLabel: "Chlorophyll concentration (chlora)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -635,6 +683,7 @@ export const products: Product[] = [
                 dsLabel: "Photosynthetically available radiation (par)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -643,6 +692,7 @@ export const products: Product[] = [
                 dsLabel: "Diffuse attenuation coefficient at 490 nm (Kd490)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -651,12 +701,14 @@ export const products: Product[] = [
                 dsLabel: "Remote Sensing Reflectance",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_02212023_Rrs443",
                     dsLabel: "Rrs443",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -665,6 +717,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs469",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -673,6 +726,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs488",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -685,6 +739,7 @@ export const products: Product[] = [
             dsLabel: "Output",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl:
               "https://tiles.arcgis.com/tiles/LBbVDC0hKPAnLRpO/arcgis/rest/services",
             fileName: "bin_pred_h1_d1_20230221",
@@ -696,18 +751,21 @@ export const products: Product[] = [
         dsLabel: "02222023",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_rt_02222023_input_params",
             dsLabel: "Input Parameters",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_rt_02222023_nFLH",
                 dsLabel: "Normalized Fluorescence line height (nFLH)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -716,6 +774,7 @@ export const products: Product[] = [
                 dsLabel: "Chlorophyll concentration (chlora)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -724,6 +783,7 @@ export const products: Product[] = [
                 dsLabel: "Photosynthetically available radiation (par)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -732,6 +792,7 @@ export const products: Product[] = [
                 dsLabel: "Diffuse attenuation coefficient at 490 nm (Kd490)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -740,12 +801,14 @@ export const products: Product[] = [
                 dsLabel: "Remote Sensing Reflectance",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_02222023_Rrs443",
                     dsLabel: "Rrs443",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -754,6 +817,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs469",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -762,6 +826,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs488",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -774,6 +839,7 @@ export const products: Product[] = [
             dsLabel: "Output",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "",
           },
@@ -784,18 +850,21 @@ export const products: Product[] = [
         dsLabel: "02232023",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_rt_02232023_input_params",
             dsLabel: "Input Parameters",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_rt_02232023_nFLH",
                 dsLabel: "Normalized Fluorescence line height (nFLH)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -804,6 +873,7 @@ export const products: Product[] = [
                 dsLabel: "Chlorophyll concentration (chlora)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -812,6 +882,7 @@ export const products: Product[] = [
                 dsLabel: "Photosynthetically available radiation (par)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -820,6 +891,7 @@ export const products: Product[] = [
                 dsLabel: "Diffuse attenuation coefficient at 490 nm (Kd490)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -828,12 +900,14 @@ export const products: Product[] = [
                 dsLabel: "Remote Sensing Reflectance",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_02232023_Rrs443",
                     dsLabel: "Rrs443",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -842,6 +916,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs469",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -850,6 +925,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs488",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -862,6 +938,7 @@ export const products: Product[] = [
             dsLabel: "Output",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: true,
             dsUrl: "",
             fileName: "",
           },
@@ -872,18 +949,21 @@ export const products: Product[] = [
         dsLabel: "02242023",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_rt_02242023_input_params",
             dsLabel: "Input Parameters",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_rt_02242023_nFLH",
                 dsLabel: "Normalized Fluorescence line height (nFLH)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -892,6 +972,7 @@ export const products: Product[] = [
                 dsLabel: "Chlorophyll concentration (chlora)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -900,6 +981,7 @@ export const products: Product[] = [
                 dsLabel: "Photosynthetically available radiation (par)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -908,6 +990,7 @@ export const products: Product[] = [
                 dsLabel: "Diffuse attenuation coefficient at 490 nm (Kd490)",
                 dsDescription: "",
                 dsType: "weblayer",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "",
               },
@@ -916,12 +999,14 @@ export const products: Product[] = [
                 dsLabel: "Remote Sensing Reflectance",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_02242023_Rrs443",
                     dsLabel: "Rrs443",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -930,6 +1015,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs469",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -938,6 +1024,7 @@ export const products: Product[] = [
                     dsLabel: "Rrs488",
                     dsDescription: "",
                     dsType: "weblayer",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "",
                   },
@@ -950,6 +1037,7 @@ export const products: Product[] = [
             dsLabel: "Output",
             dsDescription: "",
             dsType: "weblayer",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "",
           },
@@ -971,12 +1059,14 @@ export const products: Product[] = [
         dsLabel: "Station Wise Historical Data",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_1GW_300740084293001",
             dsLabel: "1GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1KB9NAAMLeKZ1hTJQqn8jRvRXkEzaTDiP/view?usp=drive_link",
           },
@@ -985,6 +1075,7 @@ export const products: Product[] = [
             dsLabel: "2GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1LGDD5DPtX0PsTg0hTCmtVA9ufGR1D5kV/view?usp=drive_link",
           },
@@ -993,6 +1084,7 @@ export const products: Product[] = [
             dsLabel: "3GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1bkIKlvb9ZiAJbkgHQIBM-DPuS5xcJ8k3/view?usp=drive_link",
           },
@@ -1001,6 +1093,7 @@ export const products: Product[] = [
             dsLabel: "4GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1T2O9GpZhleoaCYg_aQgYkh5uprOLLIP0/view?usp=drive_link",
           },
@@ -1009,6 +1102,7 @@ export const products: Product[] = [
             dsLabel: "5GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1fbAEC2NBL2FHO2Z0N8I1QK0sg7L9CfM-/view?usp=drive_link",
           },
@@ -1017,6 +1111,7 @@ export const products: Product[] = [
             dsLabel: "6GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1aau2TiXv1PuidECy0hfreIWKgJ-2eLKr/view?usp=drive_link",
           },
@@ -1025,6 +1120,7 @@ export const products: Product[] = [
             dsLabel: "7GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1PA2JKEMNH0bh7BD9yFkwPRaMIZ-CE0oZ/view?usp=sharing",
           },
@@ -1033,6 +1129,7 @@ export const products: Product[] = [
             dsLabel: "8GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1jK5ZQd0jdfbNIVAsXpphsDN3WKq3U-Nm/view?usp=sharing",
           },
@@ -1041,6 +1138,7 @@ export const products: Product[] = [
             dsLabel: "9GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1UC-nXJJEtbmrhYASTx0m4xzt_Hoc6XwZ/view?usp=sharing",
           },
@@ -1049,6 +1147,7 @@ export const products: Product[] = [
             dsLabel: "10GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1WqlAlwnQxohnR9oJNkpBvUfGyRJSp1qV/view?usp=sharing",
           },
@@ -1057,6 +1156,7 @@ export const products: Product[] = [
             dsLabel: "11GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1AqesiMCAhqvjHdZioGWiOR9fSDkB8MBo/view?usp=sharing",
           },
@@ -1065,6 +1165,7 @@ export const products: Product[] = [
             dsLabel: "12GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1wXph-HwX6C-P8BrBNNzWgAx85GHk2Gkj/view?usp=sharing",
           },
@@ -1073,6 +1174,7 @@ export const products: Product[] = [
             dsLabel: "13GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1PfZB7XYAe5jMaZTeG4r9m5ff0nhHKGtz/view?usp=sharing",
           },
@@ -1081,6 +1183,7 @@ export const products: Product[] = [
             dsLabel: "14GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1Ix6b87Wk94ROFcS02mfNPLvuCAZeeFrU/view?usp=sharing",
           },
@@ -1089,6 +1192,7 @@ export const products: Product[] = [
             dsLabel: "15GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1OjFuyMQRGuV4CpEkZXtVkGH__ET5zzb0/view?usp=sharing",
           },
@@ -1097,6 +1201,7 @@ export const products: Product[] = [
             dsLabel: "16GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1bb2CZF9Aoc3SKaYu0-kiOEz6eu3x1h-x/view?usp=sharing",
           },
@@ -1105,6 +1210,7 @@ export const products: Product[] = [
             dsLabel: "17GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/14n1L_QoRFwiiCI-dIFL1efcNW_Cr44Vm/view?usp=sharing",
           },
@@ -1113,6 +1219,7 @@ export const products: Product[] = [
             dsLabel: "18GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/196qoRzA7pHDAIN6tsjAjfbvI6fkAs1EV/view?usp=sharing",
           },
@@ -1121,6 +1228,7 @@ export const products: Product[] = [
             dsLabel: "19GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1ZuLozcR6ewnLa31EE3mf6HXiF50i-B_n/view?usp=sharing",
           },
@@ -1129,6 +1237,7 @@ export const products: Product[] = [
             dsLabel: "20GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1zkp1by7W3bkKrj21RcDaaLyT_d8LExT_/view?usp=sharing",
           },
@@ -1137,6 +1246,7 @@ export const products: Product[] = [
             dsLabel: "21GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1Eum3oFG5FC8ccPlR0mRlmbfzpo3gZtEI/view?usp=sharing",
           },
@@ -1145,6 +1255,7 @@ export const products: Product[] = [
             dsLabel: "22GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1KM3iPrtVY64fAwuBUOsmdSK24SL3pqGf/view?usp=sharing",
           },
@@ -1153,6 +1264,7 @@ export const products: Product[] = [
             dsLabel: "23GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1N0X9ith_9sUmfVlJOFe4l6En1MI4ROO6/view?usp=sharing",
           },
@@ -1161,6 +1273,7 @@ export const products: Product[] = [
             dsLabel: "24GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/11E0w0OanFXybSf_M7ewoIsijCaPxXa_3/view?usp=sharing",
           },
@@ -1169,6 +1282,7 @@ export const products: Product[] = [
             dsLabel: "25GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1D3tzPOnGxTb7eHs0dRFBg5d7MxiInJrd/view?usp=sharing",
           },
@@ -1177,6 +1291,7 @@ export const products: Product[] = [
             dsLabel: "26GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1Te2dhLXGpXbFMX2CTaWRAnBt-GP3Sanc/view?usp=sharing",
           },
@@ -1185,6 +1300,7 @@ export const products: Product[] = [
             dsLabel: "27GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/135iHXatySPd3Thi2YXt5qwduaSQeAAIk/view?usp=sharing",
           },
@@ -1193,6 +1309,7 @@ export const products: Product[] = [
             dsLabel: "28GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1RKwX_5fpJI5mHV7zW419FnzGCkI0h7qd/view?usp=sharing",
           },
@@ -1201,6 +1318,7 @@ export const products: Product[] = [
             dsLabel: "29GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1FRYaph63NHQ2bRO28fFqO30Zg0Lf4Kqi/view?usp=sharing",
           },
@@ -1209,6 +1327,7 @@ export const products: Product[] = [
             dsLabel: "30GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1f1HATSDq_LXGHiX_NOry3X1xa-orCS2o/view?usp=sharing",
           },
@@ -1217,6 +1336,7 @@ export const products: Product[] = [
             dsLabel: "31GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1A-j3RED4Frm64RRvXlbJknqCcx6L5q0s/view?usp=sharing",
           },
@@ -1225,6 +1345,7 @@ export const products: Product[] = [
             dsLabel: "32GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1US4GpwWDDbq4sfNwmZyoSuOZQmyaOwxr/view?usp=sharing",
           },
@@ -1233,6 +1354,7 @@ export const products: Product[] = [
             dsLabel: "33GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1sB2nJKDwL7qcnpB2Svmdp9Dt1uvZfgJa/view?usp=sharing",
           },
@@ -1241,6 +1363,7 @@ export const products: Product[] = [
             dsLabel: "34GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1rLsiX67Avx9eXxnChLI_llfgimNm4U01/view?usp=sharing",
           },
@@ -1249,6 +1372,7 @@ export const products: Product[] = [
             dsLabel: "35GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/15hLNoO2Kw-Uef8XRZiFwZX7pcD5y_-VV/view?usp=sharing",
           },
@@ -1257,6 +1381,7 @@ export const products: Product[] = [
             dsLabel: "36GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/11ARjdn77bny0Q1tJ90uWMQfAtCJNU1PW/view?usp=sharing",
           },
@@ -1265,6 +1390,7 @@ export const products: Product[] = [
             dsLabel: "37GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1qfv-sO6LBd2ngFtqDF0ER1pmGD5L951r/view?usp=sharing",
           },
@@ -1273,6 +1399,7 @@ export const products: Product[] = [
             dsLabel: "38GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1CAOvoGtiI-2PzdEW7RXSDQVf17EhH9uP/view?usp=sharing",
           },
@@ -1281,6 +1408,7 @@ export const products: Product[] = [
             dsLabel: "39GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1zn8oCpU8QG8awcfkcieXcl1Zm1OzKpJM/view?usp=sharing",
           },
@@ -1289,6 +1417,7 @@ export const products: Product[] = [
             dsLabel: "40GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1reDUw6dNeqTp9tUv4ucYOu23e00gNWl_/view?usp=sharing",
           },
@@ -1297,6 +1426,7 @@ export const products: Product[] = [
             dsLabel: "41GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1TIh1D7yegdxAbjSuEsJXmcmN0GVgB5v1/view?usp=sharing",
           },
@@ -1305,6 +1435,7 @@ export const products: Product[] = [
             dsLabel: "42GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1DUl7ienMfp8DVBoQHanA_0wOkqBeyPyR/view?usp=sharing",
           },
@@ -1313,6 +1444,7 @@ export const products: Product[] = [
             dsLabel: "43GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1niPe9c2-U46S_RSpppW9uazFYJ8cJKQd/view?usp=sharing",
           },
@@ -1321,6 +1453,7 @@ export const products: Product[] = [
             dsLabel: "44GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1-WcapTLyZKhW_rC745iwlxorQD4e_8BY/view?usp=sharing",
           },
@@ -1329,6 +1462,7 @@ export const products: Product[] = [
             dsLabel: "45GW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://drive.google.com/file/d/1K0-afC9POmJPtLk6_f5V1GtqtdTuMkTI/view?usp=drive_link",
           },
@@ -1339,12 +1473,14 @@ export const products: Product[] = [
         dsLabel: "AI Model Results",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_1SW_2228500",
             dsLabel: "1SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1906801698#gid=1906801698",
           },
@@ -1353,6 +1489,7 @@ export const products: Product[] = [
             dsLabel: "2SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1515519539#gid=1515519539",
           },
@@ -1361,6 +1498,7 @@ export const products: Product[] = [
             dsLabel: "3SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=867625297#gid=867625297",
           },
@@ -1369,6 +1507,7 @@ export const products: Product[] = [
             dsLabel: "4SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=531153350#gid=531153350",
           },
@@ -1377,6 +1516,7 @@ export const products: Product[] = [
             dsLabel: "5SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1642410471#gid=1642410471",
           },
@@ -1385,6 +1525,7 @@ export const products: Product[] = [
             dsLabel: "6SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=318225688#gid=318225688",
           },
@@ -1393,6 +1534,7 @@ export const products: Product[] = [
             dsLabel: "7SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=675679849#gid=675679849",
           },
@@ -1401,6 +1543,7 @@ export const products: Product[] = [
             dsLabel: "8SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=273350603#gid=273350603",
           },
@@ -1409,6 +1552,7 @@ export const products: Product[] = [
             dsLabel: "9SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1062528300#gid=1062528300",
           },
@@ -1417,6 +1561,7 @@ export const products: Product[] = [
             dsLabel: "10SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1799101364#gid=1799101364",
           },
@@ -1425,6 +1570,7 @@ export const products: Product[] = [
             dsLabel: "11SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1937814917#gid=1937814917",
           },
@@ -1433,6 +1579,7 @@ export const products: Product[] = [
             dsLabel: "12SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=105056228#gid=105056228",
           },
@@ -1441,6 +1588,7 @@ export const products: Product[] = [
             dsLabel: "13SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1824768827#gid=1824768827",
           },
@@ -1449,6 +1597,7 @@ export const products: Product[] = [
             dsLabel: "14SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1616660107#gid=1616660107",
           },
@@ -1457,6 +1606,7 @@ export const products: Product[] = [
             dsLabel: "15SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=251554678#gid=251554678",
           },
@@ -1465,6 +1615,7 @@ export const products: Product[] = [
             dsLabel: "16SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1717945774#gid=1717945774",
           },
@@ -1473,6 +1624,7 @@ export const products: Product[] = [
             dsLabel: "17SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=530133154#gid=530133154",
           },
@@ -1481,6 +1633,7 @@ export const products: Product[] = [
             dsLabel: "18SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=851351010#gid=851351010",
           },
@@ -1489,6 +1642,7 @@ export const products: Product[] = [
             dsLabel: "19SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1558749876#gid=1558749876",
           },
@@ -1497,6 +1651,7 @@ export const products: Product[] = [
             dsLabel: "20SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=69021748#gid=69021748",
           },
@@ -1505,6 +1660,7 @@ export const products: Product[] = [
             dsLabel: "21SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=948859219#gid=948859219",
           },
@@ -1513,6 +1669,7 @@ export const products: Product[] = [
             dsLabel: "22SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=768714374#gid=768714374",
           },
@@ -1521,6 +1678,7 @@ export const products: Product[] = [
             dsLabel: "23SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=842895277#gid=842895277",
           },
@@ -1529,6 +1687,7 @@ export const products: Product[] = [
             dsLabel: "24SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=728020690#gid=728020690",
           },
@@ -1537,6 +1696,7 @@ export const products: Product[] = [
             dsLabel: "25SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=813430426#gid=813430426",
           },
@@ -1545,6 +1705,7 @@ export const products: Product[] = [
             dsLabel: "26SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=89807819#gid=89807819",
           },
@@ -1553,6 +1714,7 @@ export const products: Product[] = [
             dsLabel: "27SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=534457149#gid=534457149",
           },
@@ -1561,6 +1723,7 @@ export const products: Product[] = [
             dsLabel: "28SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1013847649#gid=1013847649",
           },
@@ -1569,6 +1732,7 @@ export const products: Product[] = [
             dsLabel: "29SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1464424369#gid=1464424369",
           },
@@ -1577,6 +1741,7 @@ export const products: Product[] = [
             dsLabel: "30SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1032374228#gid=1032374228",
           },
@@ -1585,6 +1750,7 @@ export const products: Product[] = [
             dsLabel: "31SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1815043599#gid=1815043599",
           },
@@ -1593,6 +1759,7 @@ export const products: Product[] = [
             dsLabel: "32SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=781424453#gid=781424453",
           },
@@ -1601,6 +1768,7 @@ export const products: Product[] = [
             dsLabel: "33SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=2007822284#gid=2007822284",
           },
@@ -1609,6 +1777,7 @@ export const products: Product[] = [
             dsLabel: "34SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=147389939#gid=147389939",
           },
@@ -1617,6 +1786,7 @@ export const products: Product[] = [
             dsLabel: "35SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=772428805#gid=772428805",
           },
@@ -1625,6 +1795,7 @@ export const products: Product[] = [
             dsLabel: "36SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=2145169837#gid=2145169837",
           },
@@ -1633,6 +1804,7 @@ export const products: Product[] = [
             dsLabel: "37SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=990389826#gid=990389826",
           },
@@ -1641,6 +1813,7 @@ export const products: Product[] = [
             dsLabel: "38SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=266652375#gid=266652375",
           },
@@ -1649,6 +1822,7 @@ export const products: Product[] = [
             dsLabel: "39SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=732952519#gid=732952519",
           },
@@ -1657,6 +1831,7 @@ export const products: Product[] = [
             dsLabel: "40SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=435821411#gid=435821411",
           },
@@ -1665,6 +1840,7 @@ export const products: Product[] = [
             dsLabel: "41SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=1699569042#gid=1699569042",
           },
@@ -1673,6 +1849,7 @@ export const products: Product[] = [
             dsLabel: "42SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=917198444#gid=917198444",
           },
@@ -1681,6 +1858,7 @@ export const products: Product[] = [
             dsLabel: "43SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=132486408#gid=132486408",
           },
@@ -1689,6 +1867,7 @@ export const products: Product[] = [
             dsLabel: "44SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=222182653#gid=222182653",
           },
@@ -1697,6 +1876,7 @@ export const products: Product[] = [
             dsLabel: "45SW",
             dsDescription: "",
             dsType: "excel",
+            dsCategroical: false,
             dsUrl:
               "https://docs.google.com/spreadsheets/d/12YBEzp7ATUU1bZmmRutQHDCPm5bkVBpt/edit?gid=830245369#gid=830245369",
           },
@@ -1718,12 +1898,14 @@ export const products: Product[] = [
         dsLabel: "Study Area",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_boundary",
             dsLabel: "Boundary",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "boundary.geojson",
           },
@@ -1732,6 +1914,7 @@ export const products: Product[] = [
             dsLabel: "Buck Island Boundary",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "buck_island_boundary.geojson",
           },
@@ -1742,12 +1925,14 @@ export const products: Product[] = [
         dsLabel: "Wells",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_pumping",
             dsLabel: "Pumping",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "pumping.geojson",
           },
@@ -1756,6 +1941,7 @@ export const products: Product[] = [
             dsLabel: "Observation",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "observation.geojson",
           },
@@ -1764,6 +1950,7 @@ export const products: Product[] = [
             dsLabel: "Water Quality",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "water_quality.geojson",
           },
@@ -1774,12 +1961,14 @@ export const products: Product[] = [
         dsLabel: "Maps",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_topography",
             dsLabel: "Topography",
             dsDescription: "",
             dsType: "raster",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "topography",
           },
@@ -1788,6 +1977,7 @@ export const products: Product[] = [
             dsLabel: "River",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "river.geojson",
           },
@@ -1796,6 +1986,7 @@ export const products: Product[] = [
             dsLabel: "K",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "k.geojson",
           },
@@ -1804,6 +1995,7 @@ export const products: Product[] = [
             dsLabel: "Bedrock (Raster)",
             dsDescription: "",
             dsType: "raster",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "bedrock",
           },
@@ -1812,6 +2004,7 @@ export const products: Product[] = [
             dsLabel: "Initial Starting Head",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "initial_starting_head.geojson",
           },
@@ -1822,12 +2015,14 @@ export const products: Product[] = [
         dsLabel: "Model Setup",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_boundary_condition",
             dsLabel: "Boundary Condition",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "boundary_condition.geojson",
           },
@@ -1836,6 +2031,7 @@ export const products: Product[] = [
             dsLabel: "GRID",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "grid.geojson",
           },
@@ -1844,6 +2040,7 @@ export const products: Product[] = [
             dsLabel: "Inflow",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "inflow.geojson",
           },
@@ -1852,6 +2049,7 @@ export const products: Product[] = [
             dsLabel: "Outflow",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             dsUrl: "",
             fileName: "outflow.geojson",
           },
@@ -1862,18 +2060,21 @@ export const products: Product[] = [
         dsLabel: "Model Results",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_gw_elevation_steady_state",
             dsLabel: "Groundwater Elevation - Steady State",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_gwess_outline",
                 dsLabel: "Outline",
                 dsDescription: "",
                 dsType: "geojson",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "steadystate.geojson",
               },
@@ -1882,6 +2083,7 @@ export const products: Product[] = [
                 dsLabel: "Calibration",
                 dsDescription: "",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/175ex1CvdwvZDivJEmDpACAjtiv7vtdti/edit?usp=sharing&ouid=100448471119553937842&rtpof=true&sd=true",
               },
@@ -1890,6 +2092,7 @@ export const products: Product[] = [
                 dsLabel: "Validation",
                 dsDescription: "",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/1q9kC2yq43Ny3kaW-aI0KIB-kyNHTSdrj/edit?usp=sharing&ouid=100448471119553937842&rtpof=true&sd=true",
               },
@@ -1900,12 +2103,14 @@ export const products: Product[] = [
             dsLabel: "Groundwater Elevation - Transient",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_transient_outline",
                 dsLabel: "Outline",
                 dsDescription: "",
                 dsType: "geojson",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "transient.geojson",
               },
@@ -1914,6 +2119,7 @@ export const products: Product[] = [
                 dsLabel: "Transient",
                 dsDescription: "",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/1RS4yEa7PnYqwsS5O_hrACBUn8Xs9K6N4/edit?usp=sharing&ouid=100448471119553937842&rtpof=true&sd=true",
               },
@@ -1924,12 +2130,14 @@ export const products: Product[] = [
             dsLabel: "Water Quality",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_wq_sw1",
                 dsLabel: "SW1",
                 dsDescription: "High nitrate levels (6-7 mg/L)",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=80388670",
               },
@@ -1938,6 +2146,7 @@ export const products: Product[] = [
                 dsLabel: "SW2",
                 dsDescription: "High nitrate levels (4-7 mg/L)",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=1395270900",
               },
@@ -1946,6 +2155,7 @@ export const products: Product[] = [
                 dsLabel: "SW4",
                 dsDescription: "Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=45723149",
               },
@@ -1954,6 +2164,7 @@ export const products: Product[] = [
                 dsLabel: "SW5",
                 dsDescription: "Very low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=1738159344",
               },
@@ -1962,6 +2173,7 @@ export const products: Product[] = [
                 dsLabel: "SW6",
                 dsDescription: "Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=1101431023",
               },
@@ -1970,6 +2182,7 @@ export const products: Product[] = [
                 dsLabel: "SW7",
                 dsDescription: "Very Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=1996146960",
               },
@@ -1978,6 +2191,7 @@ export const products: Product[] = [
                 dsLabel: "SW8",
                 dsDescription: "Very Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=835797608",
               },
@@ -1986,6 +2200,7 @@ export const products: Product[] = [
                 dsLabel: "SW9",
                 dsDescription: "Very Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=512927320",
               },
@@ -1994,6 +2209,7 @@ export const products: Product[] = [
                 dsLabel: "SW10",
                 dsDescription: "Very Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=196383291",
               },
@@ -2002,6 +2218,7 @@ export const products: Product[] = [
                 dsLabel: "Grove",
                 dsDescription: "Very Low nitrate levels",
                 dsType: "excel",
+                dsCategroical: false,
                 dsUrl:
                   "https://docs.google.com/spreadsheets/d/16i-uDK0-SW074rWMMyy2JFHV5VxTQkJ8/edit#gid=1066857637",
               },
@@ -2014,18 +2231,21 @@ export const products: Product[] = [
         dsLabel: "Scenarios",
         dsDescription: "",
         dsType: "list",
+        dsCategroical: false,
         subList: [
           {
             dsId: "pds_exisisting_condition",
             dsLabel: "Existing Condition",
             dsDescription: "",
             dsType: "list",
+            dsCategroical: false,
             subList: [
               {
                 dsId: "pds_ec_irrigation",
                 dsLabel: "Irrigation",
                 dsDescription: "",
                 dsType: "geojson",
+                dsCategroical: false,
                 dsUrl: "",
                 fileName: "irrigation.geojson",
               },
@@ -2034,12 +2254,14 @@ export const products: Product[] = [
                 dsLabel: "Fertilization",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_ec_fertilization_pasture",
                     dsLabel: "Pasture",
                     dsDescription: "",
                     dsType: "geojson",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "fertpast.geojson",
                   },
@@ -2048,6 +2270,7 @@ export const products: Product[] = [
                     dsLabel: "Nodes",
                     dsDescription: "",
                     dsType: "geojson",
+                    dsCategroical: false,
                     dsUrl: "",
                     fileName: "nodes.geojson",
                   },
@@ -2058,12 +2281,14 @@ export const products: Product[] = [
                 dsLabel: "Results (N)",
                 dsDescription: "",
                 dsType: "list",
+                dsCategroical: false,
                 subList: [
                   {
                     dsId: "pds_ec_results_smel",
                     dsLabel: "South Marsh East Lykes",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=349485447#gid=349485447",
                   },
@@ -2072,6 +2297,7 @@ export const products: Product[] = [
                     dsLabel: "W6",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=963640838#gid=963640838",
                   },
@@ -2080,6 +2306,7 @@ export const products: Product[] = [
                     dsLabel: "South Marsh Center",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=166517616#gid=166517616",
                   },
@@ -2088,6 +2315,7 @@ export const products: Product[] = [
                     dsLabel: "South Marsh West",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=1872081315#gid=1872081315",
                   },
@@ -2096,6 +2324,7 @@ export const products: Product[] = [
                     dsLabel: "770 East",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=561784198#gid=561784198",
                   },
@@ -2104,6 +2333,7 @@ export const products: Product[] = [
                     dsLabel: "West Marsh Center",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=568891967#gid=568891967",
                   },
@@ -2112,6 +2342,7 @@ export const products: Product[] = [
                     dsLabel: "West Marsh South",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=752529518#gid=752529518",
                   },
@@ -2120,6 +2351,7 @@ export const products: Product[] = [
                     dsLabel: "Stargrass Field",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=712630543#gid=712630543",
                   },
@@ -2128,6 +2360,7 @@ export const products: Product[] = [
                     dsLabel: "West Marsh North",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=1765172736#gid=1765172736",
                   },
@@ -2136,6 +2369,7 @@ export const products: Product[] = [
                     dsLabel: "Tropical West",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=117893368#gid=117893368",
                   },
@@ -2144,6 +2378,7 @@ export const products: Product[] = [
                     dsLabel: "Bull Field North",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=2035059955#gid=2035059955",
                   },
@@ -2152,6 +2387,7 @@ export const products: Product[] = [
                     dsLabel: "Eucalyptus",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=641990813#gid=641990813",
                   },
@@ -2160,6 +2396,7 @@ export const products: Product[] = [
                     dsLabel: "Tropical East South",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=1925285281#gid=1925285281",
                   },
@@ -2168,6 +2405,7 @@ export const products: Product[] = [
                     dsLabel: "South Kuhn",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=989782872#gid=989782872",
                   },
@@ -2176,6 +2414,7 @@ export const products: Product[] = [
                     dsLabel: "WRP East Marsh North",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=1796455500#gid=1796455500",
                   },
@@ -2184,6 +2423,7 @@ export const products: Product[] = [
                     dsLabel: "Shop Field",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=32693183#gid=32693183",
                   },
@@ -2192,6 +2432,7 @@ export const products: Product[] = [
                     dsLabel: "East Marsh South",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=1807020016#gid=1807020016",
                   },
@@ -2200,6 +2441,7 @@ export const products: Product[] = [
                     dsLabel: "Grove",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=565410006#gid=565410006",
                   },
@@ -2208,6 +2450,7 @@ export const products: Product[] = [
                     dsLabel: "800 Acres #1",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=656741039#gid=656741039",
                   },
@@ -2216,6 +2459,7 @@ export const products: Product[] = [
                     dsLabel: "S5",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=1345317116#gid=1345317116",
                   },
@@ -2224,6 +2468,7 @@ export const products: Product[] = [
                     dsLabel: "Ceiling #3",
                     dsDescription: "",
                     dsType: "excel",
+                    dsCategroical: false,
                     dsUrl:
                       "https://docs.google.com/spreadsheets/d/1mcsevtWNJWn7JdMHo7gjxzOnefCkhNNY/edit?gid=471606032#gid=471606032",
                   },
@@ -2236,6 +2481,7 @@ export const products: Product[] = [
             dsLabel: "Fertilizer Management",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             fileName: "N-OBS.json",
             dsUrl: "",
           },
@@ -2244,6 +2490,7 @@ export const products: Product[] = [
             dsLabel: "Irrigation Management",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             fileName: "",
             dsUrl: "",
           },
@@ -2252,6 +2499,7 @@ export const products: Product[] = [
             dsLabel: "Pasture Management",
             dsDescription: "",
             dsType: "geojson",
+            dsCategroical: false,
             fileName: "",
             dsUrl: "",
           },
