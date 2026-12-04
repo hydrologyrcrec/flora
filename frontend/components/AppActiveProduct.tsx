@@ -3,11 +3,6 @@
 import { useState } from "react";
 import { Info } from "lucide-react";
 import type { Product } from "@/types/main";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 import FeatureTitle from "./updated-ui/active-product/feature-title";
 import FeatureContainer from "./updated-ui/feature-container";
@@ -91,7 +86,6 @@ export default function AppActiveProduct({
 
         <MetadataList
           metadataList={product.pdMetadata}
-          product={product}
           mobileFlow={mobileFlow}
         />
 

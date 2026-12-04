@@ -2,13 +2,15 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import AppBackgroundMap from "@/components/AppBackgroundMap";
 import AppBrandBar from "@/components/AppBrandBar";
 import AppProducts from "@/components/AppProducts";
 import ActiveProductPanel from "@/components/updated-ui/active-product/active-product-panel";
-import ArcGisLegend from "@/components/updated-ui/products/arcgis-legend";
+import AnalysisPanel from "@/components/updated-ui/products/analysis-panel";
+import SelectionReport from "@/components/updated-ui/products/selection-report";
+import { useLayerEstimates } from "@/hooks/use-layer-estimates";
 import {
   Sheet,
   SheetContent,
@@ -16,7 +18,6 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { products } from "@/data/main";
-import { useMapSourceStore } from "@/stores/map-source-store";
 
 type WorkspaceMode = "mobile" | "tablet" | "desktop";
 
@@ -98,15 +99,26 @@ function DesktopBrandBar() {
   );
 }
 
-function ProductsContent({ initialProductId }: { initialProductId?: string }) {
+function ProductsContent({
+  initialProductId,
+  scrollItems = false,
+}: {
+  initialProductId?: string;
+  scrollItems?: boolean;
+}) {
   return (
     <AppProducts
       products={products}
       initialProductId={initialProductId}
       height={20}
       width={30}
-      rootDivStyle={PRODUCTS_ROOT_STYLE}
+      rootDivStyle={
+        scrollItems
+          ? `${PRODUCTS_ROOT_STYLE} h-full min-h-0 overflow-hidden`
+          : PRODUCTS_ROOT_STYLE
+      }
       titleStyle="w-full px-4 text-left text-lg font-semibold"
+      scrollItems={scrollItems}
     />
   );
 }
@@ -169,11 +181,11 @@ function TabletActionButton({
 
 function MobileTabBar({
   activeTab,
-  hasLegend,
+  hasAnalysis,
   onSelect,
 }: {
   activeTab: MobileTab | null;
-  hasLegend: boolean;
+  hasAnalysis: boolean;
   onSelect: (tab: MobileTab) => void;
 }) {
   const tabs: Array<{
@@ -187,8 +199,8 @@ function MobileTabBar({
     },
     {
       id: "legend",
-      label: "Legend",
-      disabled: !hasLegend,
+      label: "Analysis",
+      disabled: !hasAnalysis,
     },
     {
       id: "details",
@@ -251,20 +263,50 @@ function MobileTabBar({
 
 export default function ProductsWorkspace() {
   const mode = useWorkspaceMode();
+  const { layers, estimates, polygon } = useLayerEstimates();
+  const previousLayerIds = useRef<string[]>([]);
+  const [reportSourceId, setReportSourceId] = useState<string | null>(null);
 
   const initialProductId = products[0]?.pdId;
 
   const [tabletPanel, setTabletPanel] = useState<TabletPanel>(null);
 
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [mobileAnalysisExpanded, setMobileAnalysisExpanded] = useState(false);
 
   const [mobileTab, setMobileTab] = useState<MobileTab>("products");
 
-  const hasLegend = useMapSourceStore((state) =>
-    Object.values(state.selectedSources).some(
-      (source) => source.dsType === "weblayer",
-    ),
+  const hasAnalysis = layers.length > 0;
+  const newlyAddedLayer = layers.find(
+    (source) => !previousLayerIds.current.includes(source.dsId),
   );
+  const reportSource =
+    newlyAddedLayer ?? layers.find((source) => source.dsId === reportSourceId);
+  const showAnalysis = hasAnalysis && !reportSource;
+
+  useEffect(() => {
+    const added = layers.find(
+      (source) => !previousLayerIds.current.includes(source.dsId),
+    );
+    previousLayerIds.current = layers.map((source) => source.dsId);
+    if (added) setReportSourceId(added.dsId);
+    else if (
+      reportSourceId &&
+      !layers.some((source) => source.dsId === reportSourceId)
+    ) {
+      setReportSourceId(null);
+    }
+  }, [layers, reportSourceId]);
+
+  const closeReport = useCallback(() => {
+    setReportSourceId(null);
+    if (mode === "mobile") {
+      setMobileTab("legend");
+      setMobileSheetOpen(true);
+    } else if (mode === "tablet") {
+      setTabletPanel("products");
+    }
+  }, [mode]);
 
   /*
    * Close temporary panels whenever crossing into another
@@ -273,6 +315,7 @@ export default function ProductsWorkspace() {
   useEffect(() => {
     setTabletPanel(null);
     setMobileSheetOpen(false);
+    setMobileAnalysisExpanded(false);
   }, [mode]);
 
   /*
@@ -281,13 +324,13 @@ export default function ProductsWorkspace() {
    * leaving the user on an empty Legend view.
    */
   useEffect(() => {
-    if (!hasLegend && mobileTab === "legend") {
+    if (!hasAnalysis && mobileTab === "legend") {
       setMobileTab("products");
     }
-  }, [hasLegend, mobileTab]);
+  }, [hasAnalysis, mobileTab]);
 
   const openMobileTab = (tab: MobileTab) => {
-    if (tab === "legend" && !hasLegend) {
+    if (tab === "legend" && !hasAnalysis) {
       return;
     }
 
@@ -298,6 +341,12 @@ export default function ProductsWorkspace() {
   return (
     <main className="products-workspace relative h-dvh w-full overflow-hidden">
       <AppBackgroundMap />
+      <SelectionReport
+        source={reportSource}
+        estimate={reportSource ? estimates[reportSource.dsId] : undefined}
+        polygon={polygon}
+        onClose={closeReport}
+      />
 
       {/* -------------------------------------------------------------- */}
       {/* DESKTOP: >= 1280px                                             */}
@@ -306,25 +355,27 @@ export default function ProductsWorkspace() {
       {mode === "desktop" && (
         <div className="pointer-events-none absolute inset-0 z-10 p-[var(--products-edge)]">
           <div className="flex h-full min-h-0 justify-between gap-4">
-            {/* Left side: Brand + Products + Legend */}
-            <aside
-              className="
-                hide-scrollbar
-                pointer-events-auto
-                flex
-                max-h-full
-                w-[var(--products-panel-width)]
-                self-start
-                flex-col
-                gap-4
-                overflow-y-auto
-              "
-            >
-              <DesktopBrandBar />
-
-              <ProductsContent initialProductId={initialProductId} />
-
-              <ArcGisLegend />
+            {/* Left side: Brand + Products + Analysis */}
+            <aside className="pointer-events-auto flex h-full min-h-0 w-[var(--products-panel-width)] flex-col gap-4 overflow-hidden">
+              <div className="shrink-0">
+                <DesktopBrandBar />
+              </div>
+              <div className="min-h-0 shrink overflow-hidden">
+                <ProductsContent
+                  initialProductId={initialProductId}
+                  scrollItems
+                />
+              </div>
+              {showAnalysis && (
+                <div className="min-h-24 flex-1 overflow-hidden">
+                  <AnalysisPanel
+                    layers={layers}
+                    estimates={estimates}
+                    polygon={polygon}
+                    dockFill
+                  />
+                </div>
+              )}
             </aside>
 
             {/* Right side: Active Product */}
@@ -384,7 +435,7 @@ export default function ProductsWorkspace() {
             </TabletActionButton>
           </div>
 
-          {/* Left drawer: Products + Legend */}
+          {/* Left drawer: Products + Analysis */}
           <Sheet
             open={tabletPanel === "products"}
             onOpenChange={(open) => setTabletPanel(open ? "products" : null)}
@@ -405,7 +456,7 @@ export default function ProductsWorkspace() {
               "
             >
               <SheetHeader className="sr-only">
-                <SheetTitle>Map products and legend</SheetTitle>
+                <SheetTitle>Map products and analysis</SheetTitle>
               </SheetHeader>
 
               <div
@@ -421,7 +472,13 @@ export default function ProductsWorkspace() {
               >
                 <ProductsContent initialProductId={initialProductId} />
 
-                <ArcGisLegend />
+                {showAnalysis && (
+                  <AnalysisPanel
+                    layers={layers}
+                    estimates={estimates}
+                    polygon={polygon}
+                  />
+                )}
               </div>
             </SheetContent>
           </Sheet>
@@ -491,46 +548,38 @@ export default function ProductsWorkspace() {
             <div className="pointer-events-auto mx-auto max-w-md">
               <MobileTabBar
                 activeTab={mobileSheetOpen ? mobileTab : null}
-                hasLegend={hasLegend}
+                hasAnalysis={hasAnalysis}
                 onSelect={openMobileTab}
               />
             </div>
           </div>
 
-          {/* One shared bottom sheet for Products, Legend and Details. */}
-          <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
+          {/* One shared bottom sheet for Products, Analysis and Details. */}
+          <Sheet
+            open={mobileSheetOpen}
+            onOpenChange={(open) => {
+              setMobileSheetOpen(open);
+              if (!open) setMobileAnalysisExpanded(false);
+            }}
+          >
             <SheetContent
               side="bottom"
-              className="
-    h-[72dvh]
-    max-h-[72dvh]
-    overflow-hidden
-    gap-3
-    border-x-0
-    border-b-0
-    border-t-2
-    border-[#596362]
-    bg-[#0e1212f2]
-    p-3
-    pt-12
-    text-white
-    shadow-xl
-    sm:max-w-none
-    [&>button]:text-white
-  "
+              className={`${mobileAnalysisExpanded ? "h-dvh max-h-dvh bg-black" : "h-[72dvh] max-h-[72dvh] bg-[#0e1212f2]"} gap-3 overflow-hidden border-x-0 border-b-0 border-t-2 border-[#596362] p-3 pt-12 text-white shadow-xl sm:max-w-none [&>button]:text-white`}
             >
               <SheetHeader className="sr-only">
                 <SheetTitle>FloRA map information</SheetTitle>
               </SheetHeader>
 
               {/* Same tabs remain visible inside the opened sheet. */}
-              <div className="mx-auto w-full max-w-md shrink-0">
-                <MobileTabBar
-                  activeTab={mobileTab}
-                  hasLegend={hasLegend}
-                  onSelect={setMobileTab}
-                />
-              </div>
+              {!mobileAnalysisExpanded && (
+                <div className="mx-auto w-full max-w-md shrink-0">
+                  <MobileTabBar
+                    activeTab={mobileTab}
+                    hasAnalysis={hasAnalysis}
+                    onSelect={setMobileTab}
+                  />
+                </div>
+              )}
 
               {/* Products */}
               {mobileTab === "products" && (
@@ -546,17 +595,22 @@ export default function ProductsWorkspace() {
                 </div>
               )}
 
-              {/* Legend */}
-              {mobileTab === "legend" && hasLegend && (
+              {/* Analysis */}
+              {mobileTab === "legend" && showAnalysis && (
                 <div
-                  className="
-                    hide-scrollbar
-                    min-h-0
-                    flex-1
-                    overflow-y-auto
-                  "
+                  className={
+                    mobileAnalysisExpanded
+                      ? "flex min-h-0 flex-1 overflow-hidden"
+                      : "hide-scrollbar min-h-0 flex-1 overflow-y-auto"
+                  }
                 >
-                  <ArcGisLegend />
+                  <AnalysisPanel
+                    layers={layers}
+                    estimates={estimates}
+                    polygon={polygon}
+                    mobileInline
+                    onExpandedChange={setMobileAnalysisExpanded}
+                  />
                 </div>
               )}
 

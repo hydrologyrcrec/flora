@@ -2,26 +2,19 @@
 
 "use client";
 
-import type { Metadata, Product } from "@/types/main";
-import { useDynamicMapMetadata } from "@/hooks/use-dynamic-map-metadata";
-
-import DynamicMetadata from "./dynamic-metadata";
+import type { Metadata } from "@/types/main";
 import StaticMetadata from "./static-metadata";
 
 export type MetadataListProps = {
   metadataList: Metadata[];
-  product: Product;
   mobileFlow?: boolean;
 };
 
 export default function MetadataList({
   metadataList,
-  product,
   mobileFlow = false,
 }: MetadataListProps) {
-  const dynamicMetadata = useDynamicMapMetadata(product);
-
-  const hasMetadata = dynamicMetadata.length > 0 || metadataList.length > 0;
+  const hasMetadata = metadataList.length > 0;
 
   return (
     <section
@@ -33,16 +26,6 @@ export default function MetadataList({
     >
       {hasMetadata ? (
         <>
-          {dynamicMetadata.map((metadata) => (
-            <div key={metadata.id} className="shrink-0">
-              <DynamicMetadata
-                id={metadata.id}
-                label={metadata.label}
-                value={metadata.value}
-              />
-            </div>
-          ))}
-
           {metadataList.map((metaData: Metadata) => (
             <div key={metaData.mdId} className="shrink-0">
               <StaticMetadata

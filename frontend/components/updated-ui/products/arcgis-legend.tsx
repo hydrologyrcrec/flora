@@ -57,7 +57,7 @@ function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function ArcGisLayerLegend({ source }: { source: MapDisplaySource }) {
+export function ArcGisLayerLegend({ source }: { source: MapDisplaySource }) {
   const [legend, setLegend] = useState<ArcGisLegendResponse | null>(null);
 
   const [error, setError] = useState<string | null>(null);
