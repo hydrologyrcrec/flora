@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { Product } from "@/types/main";
 import { useActiveProductStore } from "@/stores/active-product-store";
 import AppActiveProduct from "@/components/AppActiveProduct";
@@ -9,6 +10,7 @@ export type ActiveProductPanelProps = {
   initialProductId?: string;
   rootDivStyle?: string;
   mobileFlow?: boolean;
+  analysis?: ReactNode;
 };
 
 export default function ActiveProductPanel({
@@ -16,6 +18,7 @@ export default function ActiveProductPanel({
   initialProductId,
   rootDivStyle,
   mobileFlow = false,
+  analysis,
 }: ActiveProductPanelProps) {
   const activeProductId = useActiveProductStore(
     (state) => state.activeProductId,
@@ -37,6 +40,8 @@ export default function ActiveProductPanel({
       rootDivStyle={rootDivStyle}
       product={activeProduct}
       mobileFlow={mobileFlow}
+      analysis={analysis}
     />
   );
 }
+

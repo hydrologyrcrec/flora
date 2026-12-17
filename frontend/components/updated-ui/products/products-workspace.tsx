@@ -2,14 +2,13 @@
 
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import AppBackgroundMap from "@/components/AppBackgroundMap";
 import AppBrandBar from "@/components/AppBrandBar";
 import AppProducts from "@/components/AppProducts";
 import ActiveProductPanel from "@/components/updated-ui/active-product/active-product-panel";
 import AnalysisPanel from "@/components/updated-ui/products/analysis-panel";
-import SelectionReport from "@/components/updated-ui/products/selection-report";
 import { useLayerEstimates } from "@/hooks/use-layer-estimates";
 import {
   Sheet,
@@ -126,15 +125,18 @@ function ProductsContent({
 function ActiveProductContent({
   initialProductId,
   mobileFlow = false,
+  analysis,
 }: {
   initialProductId?: string;
   mobileFlow?: boolean;
+  analysis?: ReactNode;
 }) {
   return (
     <ActiveProductPanel
       products={products}
       initialProductId={initialProductId}
       mobileFlow={mobileFlow}
+      analysis={analysis}
       rootDivStyle={
         mobileFlow
           ? "flex w-full flex-col items-start gap-2 py-4 pb-8"
@@ -264,8 +266,6 @@ function MobileTabBar({
 export default function ProductsWorkspace() {
   const mode = useWorkspaceMode();
   const { layers, estimates, polygon } = useLayerEstimates();
-  const previousLayerIds = useRef<string[]>([]);
-  const [reportSourceId, setReportSourceId] = useState<string | null>(null);
 
   const initialProductId = products[0]?.pdId;
 
@@ -277,36 +277,6 @@ export default function ProductsWorkspace() {
   const [mobileTab, setMobileTab] = useState<MobileTab>("products");
 
   const hasAnalysis = layers.length > 0;
-  const newlyAddedLayer = layers.find(
-    (source) => !previousLayerIds.current.includes(source.dsId),
-  );
-  const reportSource =
-    newlyAddedLayer ?? layers.find((source) => source.dsId === reportSourceId);
-  const showAnalysis = hasAnalysis && !reportSource;
-
-  useEffect(() => {
-    const added = layers.find(
-      (source) => !previousLayerIds.current.includes(source.dsId),
-    );
-    previousLayerIds.current = layers.map((source) => source.dsId);
-    if (added) setReportSourceId(added.dsId);
-    else if (
-      reportSourceId &&
-      !layers.some((source) => source.dsId === reportSourceId)
-    ) {
-      setReportSourceId(null);
-    }
-  }, [layers, reportSourceId]);
-
-  const closeReport = useCallback(() => {
-    setReportSourceId(null);
-    if (mode === "mobile") {
-      setMobileTab("legend");
-      setMobileSheetOpen(true);
-    } else if (mode === "tablet") {
-      setTabletPanel("products");
-    }
-  }, [mode]);
 
   /*
    * Close temporary panels whenever crossing into another
@@ -341,12 +311,6 @@ export default function ProductsWorkspace() {
   return (
     <main className="products-workspace relative h-dvh w-full overflow-hidden">
       <AppBackgroundMap />
-      <SelectionReport
-        source={reportSource}
-        estimate={reportSource ? estimates[reportSource.dsId] : undefined}
-        polygon={polygon}
-        onClose={closeReport}
-      />
 
       {/* -------------------------------------------------------------- */}
       {/* DESKTOP: >= 1280px                                             */}
@@ -355,7 +319,7 @@ export default function ProductsWorkspace() {
       {mode === "desktop" && (
         <div className="pointer-events-none absolute inset-0 z-10 p-[var(--products-edge)]">
           <div className="flex h-full min-h-0 justify-between gap-4">
-            {/* Left side: Brand + Products + Analysis */}
+            {/* Left side: Brand + Products */}
             <aside className="pointer-events-auto flex h-full min-h-0 w-[var(--products-panel-width)] flex-col gap-4 overflow-hidden">
               <div className="shrink-0">
                 <DesktopBrandBar />
@@ -366,16 +330,6 @@ export default function ProductsWorkspace() {
                   scrollItems
                 />
               </div>
-              {showAnalysis && (
-                <div className="min-h-24 flex-1 overflow-hidden">
-                  <AnalysisPanel
-                    layers={layers}
-                    estimates={estimates}
-                    polygon={polygon}
-                    dockFill
-                  />
-                </div>
-              )}
             </aside>
 
             {/* Right side: Active Product */}
@@ -387,7 +341,19 @@ export default function ProductsWorkspace() {
                 w-[var(--products-panel-width)]
               "
             >
-              <ActiveProductContent initialProductId={initialProductId} />
+              <ActiveProductContent
+                initialProductId={initialProductId}
+                analysis={
+                  hasAnalysis ? (
+                    <AnalysisPanel
+                      layers={layers}
+                      estimates={estimates}
+                      polygon={polygon}
+                      dockFill
+                    />
+                  ) : undefined
+                }
+              />
             </aside>
           </div>
         </div>
@@ -435,7 +401,7 @@ export default function ProductsWorkspace() {
             </TabletActionButton>
           </div>
 
-          {/* Left drawer: Products + Analysis */}
+          {/* Left drawer: Products */}
           <Sheet
             open={tabletPanel === "products"}
             onOpenChange={(open) => setTabletPanel(open ? "products" : null)}
@@ -471,14 +437,6 @@ export default function ProductsWorkspace() {
                 "
               >
                 <ProductsContent initialProductId={initialProductId} />
-
-                {showAnalysis && (
-                  <AnalysisPanel
-                    layers={layers}
-                    estimates={estimates}
-                    polygon={polygon}
-                  />
-                )}
               </div>
             </SheetContent>
           </Sheet>
@@ -508,7 +466,19 @@ export default function ProductsWorkspace() {
               </SheetHeader>
 
               <div className="min-h-0 flex-1">
-                <ActiveProductContent initialProductId={initialProductId} />
+                <ActiveProductContent
+                  initialProductId={initialProductId}
+                  analysis={
+                    hasAnalysis ? (
+                      <AnalysisPanel
+                        layers={layers}
+                        estimates={estimates}
+                        polygon={polygon}
+                        dockFill
+                      />
+                    ) : undefined
+                  }
+                />
               </div>
             </SheetContent>
           </Sheet>
@@ -596,7 +566,7 @@ export default function ProductsWorkspace() {
               )}
 
               {/* Analysis */}
-              {mobileTab === "legend" && showAnalysis && (
+              {mobileTab === "legend" && hasAnalysis && (
                 <div
                   className={
                     mobileAnalysisExpanded

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeftRight, Maximize2, Minimize2 } from "lucide-react";
+import { ArrowLeftRight, Download, Maximize2, Minimize2 } from "lucide-react";
 
 import {
   estimateOverlap,
@@ -131,6 +131,115 @@ export default function AnalysisPanel({
   }, [row, column, appliedFilters, polygon, polygonKey]);
 
   if (layers.length === 0) return null;
+
+  function downloadReport() {
+    const rows: (string | number)[][] = [
+      ["FloRA analysis report"],
+      ["Area unit", "km²"],
+      [],
+      ["Layer", "Class", "Class area (km²)", "Layer coverage (km²)"],
+    ];
+
+    for (const source of layers) {
+      const state = estimates[source.dsId];
+
+      if (state?.status === "ready") {
+        if (state.value.classes.length) {
+          for (const item of state.value.classes) {
+            rows.push([
+              source.dsLabel,
+              item.label,
+              item.areaSquareKilometers,
+              state.value.areaSquareKilometers,
+            ]);
+          }
+        } else {
+          rows.push([source.dsLabel, "", "", state.value.areaSquareKilometers]);
+        }
+      } else {
+        rows.push([
+          source.dsLabel,
+          state?.status === "error" ? state.message : "Calculating",
+          "",
+          "",
+        ]);
+      }
+    }
+
+    if (row && column) {
+      rows.push(
+        [],
+        ["Class overlap"],
+        ["Row layer", row.dsLabel],
+        ["Column layer", column.dsLabel],
+        [
+          "Class filters",
+          appliedFilters
+            .map(({ source, label }) => `${source.dsLabel}: ${label}`)
+            .join("; ") || "None",
+        ],
+      );
+
+      if (overlap.status === "ready") {
+        rows.push(
+          [
+            "Shared classified area (km²)",
+            overlap.value.comparedAreaSquareKilometers,
+          ],
+          [
+            "Rendered shared area (km²)",
+            overlap.value.renderedSharedAreaSquareKilometers,
+          ],
+          [],
+          [
+            "Row class",
+            "Column class",
+            "Overlap area (km²)",
+            "% of row across displayed columns",
+          ],
+        );
+
+        overlap.value.rowLabels.forEach((rowLabel, rowIndex) => {
+          const total = overlap.value.cells[rowIndex].reduce(
+            (sum, value) => sum + value,
+            0,
+          );
+
+          overlap.value.columnLabels.forEach((columnLabel, columnIndex) => {
+            const value = overlap.value.cells[rowIndex][columnIndex];
+            rows.push([
+              rowLabel,
+              columnLabel,
+              value,
+              total ? ((value / total) * 100).toFixed(1) : "0.0",
+            ]);
+          });
+        });
+      } else {
+        rows.push([
+          "Overlap status",
+          overlap.status === "error" ? overlap.message : "Calculating",
+        ]);
+      }
+    }
+
+    const csv = rows
+      .map((cells) =>
+        cells
+          .map((cell) => `"${String(cell).replaceAll('"', '""')}"`)
+          .join(","),
+      )
+      .join("\r\n");
+
+    const url = URL.createObjectURL(
+      new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "flora-analysis-report.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   const body = (
     <>
@@ -417,17 +526,30 @@ export default function AnalysisPanel({
     >
       <div className="flex shrink-0 items-center justify-between pr-4">
         <FeatureTitle name="Analysis" />
-        <button
-          type="button"
-          aria-label="Close expanded analysis"
-          onClick={() => {
-            setExpanded(false);
-            onExpandedChange?.(false);
-          }}
-          className="text-[#B8C1BE] hover:text-white"
-        >
-          <Minimize2 className="size-5" />
-        </button>
+        <div className="flex items-center gap-2">
+          {layers.length > 1 && (
+            <button
+              type="button"
+              aria-label="Download analysis report"
+              title="Download analysis report"
+              onClick={downloadReport}
+              className="rounded-lg p-1 text-[#B8C1BE] hover:bg-white/10 hover:text-white"
+            >
+              <Download className="size-5" />
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="Close expanded analysis"
+            onClick={() => {
+              setExpanded(false);
+              onExpandedChange?.(false);
+            }}
+            className="text-[#B8C1BE] hover:text-white"
+          >
+            <Minimize2 className="size-5" />
+          </button>
+        </div>
       </div>
       <hr className="mx-4 my-3 shrink-0 border-0 border-t border-[#303938]" />
       <div className="hide-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4">
@@ -448,17 +570,30 @@ export default function AnalysisPanel({
         >
           <div className="flex items-center justify-between pr-4">
             <FeatureTitle name="Analysis" />
-            <button
-              type="button"
-              aria-label="Expand analysis"
-              onClick={() => {
-                setExpanded(true);
-                onExpandedChange?.(true);
-              }}
-              className="text-[#B8C1BE] hover:text-white"
-            >
-              <Maximize2 className="size-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              {layers.length > 1 && (
+                <button
+                  type="button"
+                  aria-label="Download analysis report"
+                  title="Download analysis report"
+                  onClick={downloadReport}
+                  className="rounded-lg p-1 text-[#B8C1BE] hover:bg-white/10 hover:text-white"
+                >
+                  <Download className="size-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label="Expand analysis"
+                onClick={() => {
+                  setExpanded(true);
+                  onExpandedChange?.(true);
+                }}
+                className="text-[#B8C1BE] hover:text-white"
+              >
+                <Maximize2 className="size-4" />
+              </button>
+            </div>
           </div>
           <hr className="mx-4 my-3 shrink-0 border-0 border-t border-[#303938]" />
           <div className="hide-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4">
