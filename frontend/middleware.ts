@@ -1,18 +1,44 @@
-import { NextResponse, NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from "next/server";
 
-export default function middleware(req: NextRequest) {
-  const accessToken = req.cookies.get("accessToken");
+import { ACCESS_COOKIE, verifyAccessCookie } from "./lib/app-access";
 
-  if (!accessToken) {
-    console.log("No access token. Redirecting to refresh...");
-    const refreshingUrl = new URL('/refresh', req.url);
-    refreshingUrl.searchParams.set("redirect", req.nextUrl.pathname);
-    return NextResponse.redirect(refreshingUrl);
+export default async function middleware(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+
+  if (path === "/access" || path === "/api/app-access") {
+    return NextResponse.next();
   }
-  console.log("Token found, continuing...");
+
+  const authorized = await verifyAccessCookie(
+    request.cookies.get(ACCESS_COOKIE)?.value,
+  );
+
+  if (!authorized) {
+    if (path.startsWith("/api/")) {
+      return NextResponse.json(
+        { error: "Password required." },
+        { status: 401, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    const response = NextResponse.redirect(new URL("/access", request.url));
+    response.headers.set("Cache-Control", "no-store");
+    return response;
+  }
+
+  // Preserve the existing refresh redirect for the legacy dashboard.
+  if (path === "/dashboard" || path.startsWith("/dashboard/")) {
+    if (!request.cookies.get("accessToken")) {
+      const refreshingUrl = new URL("/refresh", request.url);
+      refreshingUrl.searchParams.set("redirect", path);
+      return NextResponse.redirect(refreshingUrl);
+    }
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/dashboard'],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.ico).*)"],
 };
+
